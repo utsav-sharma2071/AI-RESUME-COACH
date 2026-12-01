@@ -1,0 +1,855 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] - AI Resume Coach</title>
+
+    <script type="importmap"></script>
+
+    <link rel="stylesheet"
+          href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+
+    <link rel="stylesheet"
+          href="~/css/site.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/AIResumeCoach.styles.css"
+          asp-append-version="true" />
+
+    <style>
+
+        /* =========================================
+           GLOBAL
+        ========================================= */
+
+        body {
+            margin: 0;
+            background: #f1f5f9;
+            color: #0f172a;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+
+        /* =========================================
+           SIDEBAR
+        ========================================= */
+
+        .app-sidebar {
+
+            position: fixed;
+
+            top: 0;
+            left: 0;
+
+            width: 255px;
+            height: 100vh;
+
+            background: #0f172a;
+
+            color: white;
+
+            display: flex;
+            flex-direction: column;
+
+            z-index: 1000;
+
+            box-shadow: 5px 0 20px rgba(15, 23, 42, 0.15);
+
+        }
+
+
+        /* LOGO */
+
+        .sidebar-logo {
+
+            padding: 28px 22px;
+
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+
+        }
+
+        .sidebar-logo h4 {
+
+            margin: 0;
+
+            font-weight: 700;
+
+            color: white;
+
+        }
+
+        .sidebar-logo span {
+
+            color: #22d3ee;
+
+        }
+
+        .sidebar-logo small {
+
+            display: block;
+
+            color: #94a3b8;
+
+            margin-top: 5px;
+
+            font-size: 12px;
+
+        }
+
+
+        /* MENU */
+
+        .sidebar-menu {
+
+            padding: 20px 12px;
+
+            flex: 1;
+
+        }
+
+        .sidebar-menu-title {
+
+            color: #64748b;
+
+            font-size: 11px;
+
+            font-weight: 700;
+
+            text-transform: uppercase;
+
+            padding: 0 12px;
+
+            margin-bottom: 10px;
+
+            letter-spacing: 1px;
+
+        }
+
+
+        .sidebar-link {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 13px;
+
+            padding: 12px 14px;
+
+            margin-bottom: 5px;
+
+            color: #cbd5e1;
+
+            text-decoration: none;
+
+            border-radius: 10px;
+
+            font-size: 14px;
+
+            font-weight: 500;
+
+            transition: 0.2s ease;
+
+        }
+
+
+        .sidebar-link:hover {
+
+            background: #164e63;
+
+            color: white;
+
+            transform: translateX(2px);
+
+        }
+
+
+        .sidebar-link.active {
+
+            background: #0891b2;
+
+            color: white;
+
+            box-shadow: 0 5px 15px rgba(8,145,178,0.25);
+
+        }
+
+
+        .sidebar-icon {
+
+            width: 25px;
+
+            text-align: center;
+
+            font-size: 17px;
+
+        }
+
+
+        /* LOGOUT AREA */
+
+        .sidebar-bottom {
+
+            padding: 15px 12px;
+
+            border-top: 1px solid rgba(255,255,255,0.08);
+
+        }
+
+
+        .logout-link {
+
+            color: #fca5a5;
+
+        }
+
+
+        .logout-link:hover {
+
+            background: #7f1d1d;
+
+            color: white;
+
+        }
+
+
+        /* =========================================
+           MAIN APPLICATION AREA
+        ========================================= */
+
+        .app-main {
+
+            margin-left: 255px;
+
+            min-height: 100vh;
+
+        }
+
+
+        /* TOP NAVBAR */
+
+        .app-topbar {
+
+            height: 72px;
+
+            background: white;
+
+            border-bottom: 1px solid #e2e8f0;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 30px;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 900;
+
+        }
+
+
+        .topbar-title {
+
+            font-size: 20px;
+
+            font-weight: 700;
+
+            color: #0f172a;
+
+        }
+
+
+        .topbar-subtitle {
+
+            color: #64748b;
+
+            font-size: 13px;
+
+        }
+
+
+        .user-badge {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            color: #334155;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+        }
+
+
+        .user-circle {
+
+            width: 38px;
+
+            height: 38px;
+
+            border-radius: 50%;
+
+            background: #ecfeff;
+
+            color: #0891b2;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            font-weight: 700;
+
+        }
+
+
+        /* CONTENT */
+
+        .app-content {
+
+            padding: 30px;
+
+        }
+
+
+        /* =========================================
+           PUBLIC NAVBAR
+        ========================================= */
+
+        .public-navbar {
+
+            background: #0f172a;
+
+            min-height: 70px;
+
+            box-shadow: 0 5px 20px rgba(15,23,42,0.15);
+
+        }
+
+
+        .public-brand {
+
+            color: white !important;
+
+            font-weight: 700;
+
+            font-size: 21px;
+
+        }
+
+
+        .public-brand span {
+
+            color: #22d3ee;
+
+        }
+
+
+        .public-link {
+
+            color: #cbd5e1 !important;
+
+            margin-left: 10px;
+
+        }
+
+
+        .public-link:hover {
+
+            color: #22d3ee !important;
+
+        }
+
+
+        .login-button {
+
+            background: #0891b2;
+
+            color: white !important;
+
+            border-radius: 8px;
+
+            padding: 8px 18px !important;
+
+        }
+
+
+        .login-button:hover {
+
+            background: #0e7490;
+
+        }
+
+
+        .register-button {
+
+            border: 1px solid #22d3ee;
+
+            color: #22d3ee !important;
+
+            border-radius: 8px;
+
+            padding: 7px 17px !important;
+
+        }
+
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+
+        .app-footer {
+
+            padding: 20px;
+
+            text-align: center;
+
+            color: #64748b;
+
+            font-size: 13px;
+
+        }
+
+
+        /* =========================================
+           MOBILE
+        ========================================= */
+
+       @@media (max-width: 768px) {
+
+            .app-sidebar {
+
+                width: 220px;
+
+            }
+
+            .app-main {
+
+                margin-left: 220px;
+
+            }
+
+            .app-topbar {
+
+                padding: 0 15px;
+
+            }
+
+            .app-content {
+
+                padding: 20px 15px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+@if (User.Identity?.IsAuthenticated == true)
+{
+
+    <!-- =========================================
+         AUTHENTICATED APPLICATION
+    ========================================= -->
+
+    <aside class="app-sidebar">
+
+
+        <!-- LOGO -->
+
+        <div class="sidebar-logo">
+
+            <h4>
+                🤖 AI <span>Resume Coach</span>
+            </h4>
+
+            <small>
+                Build. Practice. Succeed.
+            </small>
+
+        </div>
+
+
+        <!-- MENU -->
+
+        <div class="sidebar-menu">
+
+
+            <div class="sidebar-menu-title">
+                Main Menu
+            </div>
+
+
+            <!-- Dashboard -->
+
+            <a asp-controller="Dashboard"
+               asp-action="Index"
+               class="sidebar-link">
+
+                <span class="sidebar-icon">🏠</span>
+
+                <span>Dashboard</span>
+
+            </a>
+
+
+            <!-- Resume -->
+
+            <a asp-controller="Resume"
+               asp-action="Index"
+               class="sidebar-link">
+
+                <span class="sidebar-icon">📄</span>
+
+                <span>AI Resume Generator</span>
+
+            </a>
+
+
+            <!-- Analyzer -->
+
+            <a asp-controller="ResumeAnalyzer"
+               asp-action="Index"
+               class="sidebar-link">
+
+                <span class="sidebar-icon">🔍</span>
+
+                <span>Resume Analyzer</span>
+
+            </a>
+
+
+            <!-- Job Match -->
+
+            <a asp-controller="JobMatch"
+               asp-action="Index"
+               class="sidebar-link">
+
+                <span class="sidebar-icon">🎯</span>
+
+                <span>Job Match</span>
+
+            </a>
+
+
+            <div class="sidebar-menu-title mt-4">
+                Interview
+            </div>
+
+
+            <!-- AI Interview -->
+
+            <a asp-controller="InterviewCoach"
+               asp-action="Index"
+               class="sidebar-link">
+
+                <span class="sidebar-icon">🤖</span>
+
+                <span>AI Interview Coach</span>
+
+            </a>
+
+
+            <!-- Mock Interview -->
+
+            <a asp-controller="MockInterview"
+               asp-action="Index"
+               class="sidebar-link">
+
+                <span class="sidebar-icon">🎥</span>
+
+                <span>Mock Interview</span>
+
+            </a>
+
+
+            <div class="sidebar-menu-title mt-4">
+                Analytics
+            </div>
+
+
+            <!-- Performance -->
+
+            <a asp-controller="Performance"
+               asp-action="Index"
+               class="sidebar-link">
+
+                <span class="sidebar-icon">📊</span>
+
+                <span>Performance</span>
+
+            </a>
+
+
+        </div>
+
+
+        <!-- BOTTOM -->
+
+        <div class="sidebar-bottom">
+
+
+            <a asp-area="Identity"
+               asp-page="/Account/Manage/Index"
+               class="sidebar-link">
+
+                <span class="sidebar-icon">⚙️</span>
+
+                <span>Account Settings</span>
+
+            </a>
+
+
+            <form asp-area="Identity"
+                  asp-page="/Account/Logout"
+                  asp-route-returnUrl="/"
+                  method="post">
+
+                <button type="submit"
+                        class="sidebar-link logout-link w-100 border-0 bg-transparent text-start">
+
+                    <span class="sidebar-icon">🚪</span>
+
+                    <span>Logout</span>
+
+                </button>
+
+            </form>
+
+
+        </div>
+
+
+    </aside>
+
+
+    <!-- =========================================
+         MAIN AREA
+    ========================================= -->
+
+    <div class="app-main">
+
+
+        <!-- TOPBAR -->
+
+        <div class="app-topbar">
+
+
+            <div>
+
+                <div class="topbar-title">
+                    @ViewData["Title"]
+                </div>
+
+                <div class="topbar-subtitle">
+                    AI Resume Coach
+                </div>
+
+            </div>
+
+
+            <div class="user-badge">
+
+
+                <div class="user-circle">
+
+                    @{
+                        var firstLetter =
+                            User.Identity?.Name?
+                            .Substring(0, 1)
+                            .ToUpper();
+                    }
+
+                    @firstLetter
+
+                </div>
+
+
+                <span>
+                    @User.Identity?.Name
+                </span>
+
+
+            </div>
+
+
+        </div>
+
+
+        <!-- PAGE CONTENT -->
+
+        <main role="main"
+              class="app-content">
+
+            @RenderBody()
+
+        </main>
+
+
+        <footer class="app-footer">
+
+            © 2026 AI Resume Coach
+
+        </footer>
+
+
+    </div>
+
+}
+
+else
+{
+
+    <!-- =========================================
+         PUBLIC WEBSITE
+    ========================================= -->
+
+    <header>
+
+        <nav class="navbar navbar-expand-lg public-navbar">
+
+            <div class="container-fluid px-4">
+
+
+                <a class="navbar-brand public-brand"
+                   asp-controller="Home"
+                   asp-action="Index">
+
+                    🤖 AI <span>Resume Coach</span>
+
+                </a>
+
+
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#publicNavbar">
+
+                    <span class="navbar-toggler-icon"></span>
+
+                </button>
+
+
+                <div class="collapse navbar-collapse"
+                     id="publicNavbar">
+
+
+                    <ul class="navbar-nav ms-auto align-items-center">
+
+
+                        <li class="nav-item">
+
+                            <a class="nav-link public-link"
+                               asp-controller="Home"
+                               asp-action="Index">
+
+                                Home
+
+                            </a>
+
+                        </li>
+
+
+                        <li class="nav-item">
+
+                            <a class="nav-link public-link"
+                               asp-controller="Home"
+                               asp-action="Privacy">
+
+                                Privacy
+
+                            </a>
+
+                        </li>
+
+
+                        <li class="nav-item ms-2">
+
+                            <a class="nav-link login-button"
+                               asp-area="Identity"
+                               asp-page="/Account/Login">
+
+                                Login
+
+                            </a>
+
+                        </li>
+
+
+                        <li class="nav-item ms-2">
+
+                            <a class="nav-link register-button"
+                               asp-area="Identity"
+                               asp-page="/Account/Register">
+
+                                Register
+
+                            </a>
+
+                        </li>
+
+
+                    </ul>
+
+
+                </div>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+
+    <!-- PUBLIC PAGE CONTENT -->
+
+    <main role="main">
+
+        @RenderBody()
+
+    </main>
+
+
+    <footer class="app-footer">
+
+        © 2026 AI Resume Coach
+
+    </footer>
+
+}
+
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="~/js/site.js"
+        asp-append-version="true"></script>
+
+@await RenderSectionAsync("Scripts", required: false)
+
+</body>
+
+</html>

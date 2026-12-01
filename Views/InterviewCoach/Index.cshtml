@@ -1,0 +1,1089 @@
+﻿@{
+    ViewData["Title"] = "AI Interview Coach";
+}
+
+<div class="container py-5">
+
+    <!-- PAGE HEADER -->
+    <div class="text-center mb-4">
+
+        <h1 class="fw-bold">
+            🤖 AI Interview Coach
+        </h1>
+
+        <p class="text-muted">
+            Practice your interview using camera and voice.
+        </p>
+
+    </div>
+
+
+    <!-- INTERVIEW SETUP -->
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-body p-4">
+
+            <h4 class="fw-bold mb-3">
+                🎥 Interview Setup
+            </h4>
+
+            <p class="text-muted">
+                Camera and microphone permission is required
+                to start the interview.
+            </p>
+
+            <button type="button"
+                    id="startCameraBtn"
+                    class="btn btn-primary"
+                    onclick="startInterview()">
+
+                🎥 Allow Camera & Microphone
+
+            </button>
+
+
+            <!-- Permission Message -->
+            <div id="permissionMessage"
+                 class="alert alert-info mt-3 d-none">
+            </div>
+
+
+            <!--
+                Camera is intentionally hidden.
+                The camera stream is still active after permission.
+            -->
+            <video id="cameraPreview"
+                   autoplay
+                   playsinline
+                   muted
+                   style="display:none;">
+            </video>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- INTERVIEW SECTION -->
+    <div id="interviewSection"
+         class="card shadow-sm border-0"
+         style="display:none;">
+
+        <div class="card-body p-4">
+
+
+            <div class="alert alert-warning">
+                ⚠️ Please stay on this interview page.
+                Switching tabs or leaving the interview window
+                will stop the interview.
+            </div>
+
+
+            <form asp-controller="InterviewCoach"
+                  asp-action="Index"
+                  method="post"
+                  id="interviewForm"
+                  onsubmit="return validateInterview();">
+
+
+                <!-- JOB ROLE -->
+                <div class="mb-4">
+
+                    <label class="form-label fw-semibold">
+                        💼 Select Job Role
+                    </label>
+
+                    <select name="JobRole"
+                            id="JobRole"
+                            class="form-select">
+
+                        <option value="">
+                            -- Select Job Role --
+                        </option>
+
+                        <option value="Software Developer">
+                            Software Developer
+                        </option>
+
+                        <option value="Data Analyst">
+                            Data Analyst
+                        </option>
+
+                        <option value="Business Analyst">
+                            Business Analyst
+                        </option>
+
+                        <option value="ML Engineer">
+                            ML Engineer
+                        </option>
+
+                        <option value="Frontend Developer">
+                            Frontend Developer
+                        </option>
+
+                        <option value="Backend Developer">
+                            Backend Developer
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <!-- QUESTION 1 -->
+                <div class="question-box mb-4">
+
+                    <h5 class="fw-bold">
+                        Question 1
+                    </h5>
+
+                    <p>
+                        Tell me about yourself.
+                    </p>
+
+
+                    <button type="button"
+                            class="btn btn-outline-primary mb-2"
+                            onclick="startVoice(1)">
+
+                        🎤 Start Answer
+
+                    </button>
+
+
+                    <button type="button"
+                            class="btn btn-outline-danger mb-2"
+                            onclick="stopVoice()">
+
+                        ⏹ Stop
+
+                    </button>
+
+
+                    <span id="voiceStatus1"
+                          class="text-muted ms-2">
+                    </span>
+
+
+                    <textarea name="Answer1"
+                              id="Answer1"
+                              class="form-control"
+                              rows="4"
+                              placeholder="Your voice answer will appear here..."></textarea>
+
+                </div>
+
+
+
+                <!-- QUESTION 2 -->
+                <div class="question-box mb-4">
+
+                    <h5 class="fw-bold">
+                        Question 2
+                    </h5>
+
+                    <p>
+                        Why are you interested in this role?
+                    </p>
+
+
+                    <button type="button"
+                            class="btn btn-outline-primary mb-2"
+                            onclick="startVoice(2)">
+
+                        🎤 Start Answer
+
+                    </button>
+
+
+                    <button type="button"
+                            class="btn btn-outline-danger mb-2"
+                            onclick="stopVoice()">
+
+                        ⏹ Stop
+
+                    </button>
+
+
+                    <span id="voiceStatus2"
+                          class="text-muted ms-2">
+                    </span>
+
+
+                    <textarea name="Answer2"
+                              id="Answer2"
+                              class="form-control"
+                              rows="4"
+                              placeholder="Your voice answer will appear here..."></textarea>
+
+                </div>
+
+
+
+                <!-- QUESTION 3 -->
+                <div class="question-box mb-4">
+
+                    <h5 class="fw-bold">
+                        Question 3
+                    </h5>
+
+                    <p>
+                        What are your strengths?
+                    </p>
+
+
+                    <button type="button"
+                            class="btn btn-outline-primary mb-2"
+                            onclick="startVoice(3)">
+
+                        🎤 Start Answer
+
+                    </button>
+
+
+                    <button type="button"
+                            class="btn btn-outline-danger mb-2"
+                            onclick="stopVoice()">
+
+                        ⏹ Stop
+
+                    </button>
+
+
+                    <span id="voiceStatus3"
+                          class="text-muted ms-2">
+                    </span>
+
+
+                    <textarea name="Answer3"
+                              id="Answer3"
+                              class="form-control"
+                              rows="4"
+                              placeholder="Your voice answer will appear here..."></textarea>
+
+                </div>
+
+
+
+                <!-- QUESTION 4 -->
+                <div class="question-box mb-4">
+
+                    <h5 class="fw-bold">
+                        Question 4
+                    </h5>
+
+                    <p>
+                        Describe a project you have worked on.
+                    </p>
+
+
+                    <button type="button"
+                            class="btn btn-outline-primary mb-2"
+                            onclick="startVoice(4)">
+
+                        🎤 Start Answer
+
+                    </button>
+
+
+                    <button type="button"
+                            class="btn btn-outline-danger mb-2"
+                            onclick="stopVoice()">
+
+                        ⏹ Stop
+
+                    </button>
+
+
+                    <span id="voiceStatus4"
+                          class="text-muted ms-2">
+                    </span>
+
+
+                    <textarea name="Answer4"
+                              id="Answer4"
+                              class="form-control"
+                              rows="4"
+                              placeholder="Your voice answer will appear here..."></textarea>
+
+                </div>
+
+
+
+                <!-- QUESTION 5 -->
+                <div class="question-box mb-4">
+
+                    <h5 class="fw-bold">
+                        Question 5
+                    </h5>
+
+                    <p>
+                        Where do you see yourself in the next few years?
+                    </p>
+
+
+                    <button type="button"
+                            class="btn btn-outline-primary mb-2"
+                            onclick="startVoice(5)">
+
+                        🎤 Start Answer
+
+                    </button>
+
+
+                    <button type="button"
+                            class="btn btn-outline-danger mb-2"
+                            onclick="stopVoice()">
+
+                        ⏹ Stop
+
+                    </button>
+
+
+                    <span id="voiceStatus5"
+                          class="text-muted ms-2">
+                    </span>
+
+
+                    <textarea name="Answer5"
+                              id="Answer5"
+                              class="form-control"
+                              rows="4"
+                              placeholder="Your voice answer will appear here..."></textarea>
+
+                </div>
+
+
+
+                <!-- ERROR -->
+                <div id="interviewError"
+                     class="alert alert-danger d-none">
+                </div>
+
+
+
+                <!-- SUBMIT -->
+                <div class="text-center">
+
+                    <button type="submit"
+                            id="submitInterviewBtn"
+                            class="btn btn-success btn-lg px-5">
+
+                        ✅ Submit Interview
+
+                    </button>
+
+                </div>
+
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+    // =========================================================
+    // VARIABLES
+    // =========================================================
+
+    let mediaStream = null;
+
+    let recognition = null;
+
+    let currentQuestion = null;
+
+    let interviewStarted = false;
+
+    let interviewStopped = false;
+
+
+
+    // =========================================================
+    // START INTERVIEW
+    // CAMERA + MICROPHONE
+    // =========================================================
+
+    async function startInterview() {
+
+        const message =
+            document.getElementById("permissionMessage");
+
+        const video =
+            document.getElementById("cameraPreview");
+
+
+        try {
+
+            // Ask user for camera and microphone permission
+            mediaStream =
+                await navigator.mediaDevices.getUserMedia({
+
+                    video: true,
+
+                    audio: true
+
+                });
+
+
+            // Attach camera stream
+            video.srcObject = mediaStream;
+
+
+            // Keep video hidden
+            video.style.display = "none";
+
+
+            interviewStarted = true;
+
+            interviewStopped = false;
+
+
+            // Show interview section
+            document.getElementById("interviewSection")
+                .style.display = "block";
+
+
+            // Hide permission button
+            document.getElementById("startCameraBtn")
+                .style.display = "none";
+
+
+            message.innerHTML =
+                "✅ Camera and microphone permission granted. Interview started.";
+
+            message.className =
+                "alert alert-success mt-3";
+
+
+        }
+
+        catch (error) {
+
+            message.innerHTML =
+                "❌ Camera and microphone permission was denied. Please allow camera and microphone access.";
+
+            message.className =
+                "alert alert-danger mt-3";
+
+            console.log(error);
+
+        }
+
+    }
+
+
+
+    // =========================================================
+    // START VOICE RECOGNITION
+    // =========================================================
+
+    function startVoice(questionNumber) {
+
+        // Interview already stopped
+        if (interviewStopped) {
+
+            alert(
+                "❌ Interview has been stopped."
+            );
+
+            return;
+
+        }
+
+
+        // Camera/mic permission not given
+        if (!interviewStarted) {
+
+            alert(
+                "⚠️ Please allow camera and microphone first."
+            );
+
+            return;
+
+        }
+
+
+        // Check browser support
+        if (
+            !("webkitSpeechRecognition" in window) &&
+            !("SpeechRecognition" in window)
+        ) {
+
+            alert(
+                "⚠️ Speech recognition is not supported in this browser. Please use Google Chrome or Microsoft Edge."
+            );
+
+            return;
+
+        }
+
+
+        // Stop previous recognition
+        if (recognition) {
+
+            recognition.stop();
+
+            recognition = null;
+
+        }
+
+
+        currentQuestion =
+            questionNumber;
+
+
+        const SpeechRecognition =
+            window.SpeechRecognition ||
+            window.webkitSpeechRecognition;
+
+
+        recognition =
+            new SpeechRecognition();
+
+
+        // Indian English
+        recognition.lang =
+            "en-IN";
+
+
+        recognition.continuous =
+            true;
+
+
+        recognition.interimResults =
+            true;
+
+
+        const textarea =
+            document.getElementById(
+                "Answer" + questionNumber
+            );
+
+
+        const status =
+            document.getElementById(
+                "voiceStatus" + questionNumber
+            );
+
+
+        // Clear previous answer
+        textarea.value = "";
+
+
+        status.innerHTML =
+            "🎤 Listening...";
+
+
+        // Speech result
+        recognition.onresult =
+            function (event) {
+
+                let finalText = "";
+
+
+                for (
+                    let i = event.resultIndex;
+                    i < event.results.length;
+                    i++
+                ) {
+
+                    if (
+                        event.results[i].isFinal
+                    ) {
+
+                        finalText +=
+                            event.results[i][0]
+                                .transcript + " ";
+
+                    }
+
+                }
+
+
+                textarea.value +=
+                    finalText;
+
+            };
+
+
+        // Speech error
+        recognition.onerror =
+            function (event) {
+
+                status.innerHTML =
+                    "⚠️ Voice recognition error";
+
+                console.log(
+                    "Speech recognition error:",
+                    event.error
+                );
+
+            };
+
+
+        // Recognition stopped
+        recognition.onend =
+            function () {
+
+                if (!interviewStopped) {
+
+                    status.innerHTML =
+                        "⏹ Recording stopped";
+
+                }
+
+            };
+
+
+        recognition.start();
+
+    }
+
+
+
+    // =========================================================
+    // STOP VOICE
+    // =========================================================
+
+    function stopVoice() {
+
+        if (recognition) {
+
+            recognition.stop();
+
+            recognition = null;
+
+        }
+
+
+        if (currentQuestion) {
+
+            const status =
+                document.getElementById(
+                    "voiceStatus" + currentQuestion
+                );
+
+
+            if (status) {
+
+                status.innerHTML =
+                    "⏹ Recording stopped";
+
+            }
+
+        }
+
+    }
+
+
+
+    // =========================================================
+    // STOP CAMERA + MICROPHONE
+    // =========================================================
+
+    function stopMedia() {
+
+        if (mediaStream) {
+
+            mediaStream
+                .getTracks()
+                .forEach(function (track) {
+
+                    track.stop();
+
+                });
+
+
+            mediaStream = null;
+
+        }
+
+    }
+
+
+
+    // =========================================================
+    // TAB SWITCH DETECTION
+    // =========================================================
+
+    document.addEventListener(
+        "visibilitychange",
+        function () {
+
+            if (
+                document.hidden &&
+                interviewStarted &&
+                !interviewStopped
+            ) {
+
+                stopInterviewBecauseOfTabSwitch();
+
+            }
+
+        }
+    );
+
+
+
+    // =========================================================
+    // WINDOW / BROWSER FOCUS DETECTION
+    // =========================================================
+
+    window.addEventListener(
+        "blur",
+        function () {
+
+            if (
+                interviewStarted &&
+                !interviewStopped
+            ) {
+
+                stopInterviewBecauseOfTabSwitch();
+
+            }
+
+        }
+    );
+
+
+
+    // =========================================================
+    // STOP INTERVIEW AFTER TAB SWITCH
+    // =========================================================
+
+    function stopInterviewBecauseOfTabSwitch() {
+
+        if (interviewStopped) {
+
+            return;
+
+        }
+
+
+        interviewStopped = true;
+
+
+        interviewStarted = false;
+
+
+        // Stop voice recognition
+        stopVoice();
+
+
+        // Stop camera and microphone
+        stopMedia();
+
+
+        // Get interview section
+        const interviewSection =
+            document.getElementById(
+                "interviewSection"
+            );
+
+
+        // Disable section
+        interviewSection.style.pointerEvents =
+            "none";
+
+
+        interviewSection.style.opacity =
+            "0.6";
+
+
+        // Warning message
+        const message =
+            document.getElementById(
+                "permissionMessage"
+            );
+
+
+        message.innerHTML =
+            "⚠️ Interview stopped because you switched tabs or left the interview window.";
+
+        message.className =
+            "alert alert-danger mt-3";
+
+
+        // Disable all controls
+        document
+            .querySelectorAll(
+                "#interviewSection input, " +
+                "#interviewSection textarea, " +
+                "#interviewSection select, " +
+                "#interviewSection button"
+            )
+            .forEach(
+                function (element) {
+
+                    element.disabled =
+                        true;
+
+                }
+            );
+
+    }
+
+
+
+    // =========================================================
+    // FORM VALIDATION
+    // =========================================================
+
+    function validateInterview() {
+
+        // Interview stopped
+        if (interviewStopped) {
+
+            alert(
+                "❌ Interview has been stopped."
+            );
+
+            return false;
+
+        }
+
+
+        const role =
+            document.getElementById(
+                "JobRole"
+            ).value;
+
+
+        const answers = [
+
+            document.getElementById(
+                "Answer1"
+            ).value.trim(),
+
+            document.getElementById(
+                "Answer2"
+            ).value.trim(),
+
+            document.getElementById(
+                "Answer3"
+            ).value.trim(),
+
+            document.getElementById(
+                "Answer4"
+            ).value.trim(),
+
+            document.getElementById(
+                "Answer5"
+            ).value.trim()
+
+        ];
+
+
+        const error =
+            document.getElementById(
+                "interviewError"
+            );
+
+
+        // Job role
+        if (role === "") {
+
+            error.innerHTML =
+                "⚠️ Please select a job role.";
+
+            error.classList.remove(
+                "d-none"
+            );
+
+            return false;
+
+        }
+
+
+        // Answers
+        for (
+            let i = 0;
+            i < answers.length;
+            i++
+        ) {
+
+            if (answers[i].length < 10) {
+
+                error.innerHTML =
+                    "⚠️ Please answer all five questions.";
+
+                error.classList.remove(
+                    "d-none"
+                );
+
+                return false;
+
+            }
+
+        }
+
+
+        // Stop voice
+        stopVoice();
+
+
+        // Stop camera + microphone
+        stopMedia();
+
+
+        error.classList.add(
+            "d-none"
+        );
+
+
+        return true;
+
+    }
+
+
+
+    // =========================================================
+    // BLOCK COPY
+    // =========================================================
+
+    document.addEventListener(
+        "copy",
+        function (event) {
+
+            if (interviewStarted) {
+
+                event.preventDefault();
+
+            }
+
+        }
+    );
+
+
+
+    // =========================================================
+    // BLOCK PASTE
+    // =========================================================
+
+    document.addEventListener(
+        "paste",
+        function (event) {
+
+            if (interviewStarted) {
+
+                event.preventDefault();
+
+            }
+
+        }
+    );
+
+
+
+    // =========================================================
+    // BLOCK CUT
+    // =========================================================
+
+    document.addEventListener(
+        "cut",
+        function (event) {
+
+            if (interviewStarted) {
+
+                event.preventDefault();
+
+            }
+
+        }
+    );
+
+
+
+    // =========================================================
+    // BLOCK RIGHT CLICK
+    // =========================================================
+
+    document.addEventListener(
+        "contextmenu",
+        function (event) {
+
+            if (interviewStarted) {
+
+                event.preventDefault();
+
+            }
+
+        }
+    );
+
+
+
+    // =========================================================
+    // BLOCK COPY / PASTE SHORTCUTS
+    // =========================================================
+
+    document.addEventListener(
+        "keydown",
+        function (event) {
+
+            if (!interviewStarted) {
+
+                return;
+
+            }
+
+
+            const key =
+                event.key.toLowerCase();
+
+
+            // Ctrl + C
+            if (
+                event.ctrlKey &&
+                key === "c"
+            ) {
+
+                event.preventDefault();
+
+            }
+
+
+            // Ctrl + V
+            if (
+                event.ctrlKey &&
+                key === "v"
+            ) {
+
+                event.preventDefault();
+
+            }
+
+
+            // Ctrl + X
+            if (
+                event.ctrlKey &&
+                key === "x"
+            ) {
+
+                event.preventDefault();
+
+            }
+
+
+            // Ctrl + A
+            if (
+                event.ctrlKey &&
+                key === "a"
+            ) {
+
+                event.preventDefault();
+
+            }
+
+        }
+    );
+
+</script>

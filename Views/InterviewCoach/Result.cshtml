@@ -1,0 +1,216 @@
+﻿@{
+    ViewData["Title"] = "Interview Result";
+}
+
+<div class="container py-5">
+
+    <!-- Header -->
+    <div class="text-center mb-5">
+
+        <h1 class="fw-bold">
+            🎯 Interview Result
+        </h1>
+
+        <p class="text-muted">
+            Here is your interview performance summary.
+        </p>
+
+    </div>
+
+
+    <!-- Score Card -->
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-body text-center p-5">
+
+            <h4 class="fw-bold mb-3">
+                Your Interview Score
+            </h4>
+
+            <div class="display-3 fw-bold text-primary">
+                @ViewBag.Score%
+            </div>
+
+            <p class="text-muted mt-2">
+                Job Role: <strong>@ViewBag.JobRole</strong>
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- Performance -->
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-body p-4">
+
+            <h4 class="fw-bold mb-3">
+                📊 Performance
+            </h4>
+
+            @if (ViewBag.Score >= 80)
+            {
+                <div class="alert alert-success">
+                    🌟 Excellent performance! You are well prepared for the interview.
+                </div>
+            }
+            else if (ViewBag.Score >= 60)
+            {
+                <div class="alert alert-info">
+                    👍 Good performance! A little more preparation can make your answers stronger.
+                </div>
+            }
+            else if (ViewBag.Score >= 40)
+            {
+                <div class="alert alert-warning">
+                    ⚠️ Average performance. Try giving more detailed and structured answers.
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-danger">
+                    ❗ Your answers need improvement. Practice more before the actual interview.
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+
+    <!-- Feedback -->
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-body p-4">
+
+            <h4 class="fw-bold mb-3">
+                💬 General Feedback
+            </h4>
+
+            <p class="text-muted">
+                @ViewBag.Feedback
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- AI In-Depth Assessment -->
+    @if (!string.IsNullOrWhiteSpace(ViewBag.AIFeedback))
+    {
+        <div class="card shadow-sm border-0 mb-4 border-start border-primary border-4">
+            <div class="card-body p-4">
+                <h4 class="fw-bold mb-3 text-primary">
+                    🤖 AI Interviewer Evaluation & Coaching
+                </h4>
+                <div style="white-space: pre-line; line-height: 1.7;" class="text-secondary">
+                    @ViewBag.AIFeedback
+                </div>
+            </div>
+        </div>
+    }
+
+
+    <!-- Answers -->
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-body p-4">
+
+            <h4 class="fw-bold mb-4">
+                📝 Your Answers
+            </h4>
+
+
+            <!-- Answer 1 -->
+            <div class="mb-4">
+
+                <h6 class="fw-bold">
+                    Question 1
+                </h6>
+
+                <p class="text-muted">
+                    @ViewBag.Answer1
+                </p>
+
+            </div>
+
+
+            <!-- Answer 2 -->
+            <div class="mb-4">
+
+                <h6 class="fw-bold">
+                    Question 2
+                </h6>
+
+                <p class="text-muted">
+                    @ViewBag.Answer2
+                </p>
+
+            </div>
+
+
+            <!-- Answer 3 -->
+            <div class="mb-4">
+
+                <h6 class="fw-bold">
+                    Question 3
+                </h6>
+
+                <p class="text-muted">
+                    @ViewBag.Answer3
+                </p>
+
+            </div>
+
+
+            <!-- Answer 4 -->
+            <div class="mb-4">
+
+                <h6 class="fw-bold">
+                    Question 4
+                </h6>
+
+                <p class="text-muted">
+                    @ViewBag.Answer4
+                </p>
+
+            </div>
+
+
+            <!-- Answer 5 -->
+            <div class="mb-2">
+
+                <h6 class="fw-bold">
+                    Question 5
+                </h6>
+
+                <p class="text-muted">
+                    @ViewBag.Answer5
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Buttons -->
+    <div class="text-center">
+
+        <a asp-controller="InterviewCoach"
+           asp-action="Index"
+           class="btn btn-primary px-4 me-2">
+            🔄 Try Again
+        </a>
+
+        <a asp-controller="Dashboard"
+           asp-action="Index"
+           class="btn btn-outline-secondary px-4">
+            🏠 Dashboard
+        </a>
+
+    </div>
+
+</div>

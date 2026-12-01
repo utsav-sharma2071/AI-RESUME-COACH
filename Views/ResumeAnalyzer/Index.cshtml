@@ -1,0 +1,243 @@
+﻿@{
+    ViewData["Title"] = "Resume Analyzer";
+}
+
+<div class="container py-5">
+
+    <!-- Heading -->
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">🔍 Resume Analyzer</h1>
+
+        <p class="text-muted">
+            Upload your resume PDF or paste your resume content
+            to analyze it.
+        </p>
+    </div>
+
+
+    <!-- Resume Input Card -->
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-body p-4">
+
+            <h4 class="fw-bold mb-4">
+                Upload or Enter Your Resume
+            </h4>
+
+
+            <form asp-controller="ResumeAnalyzer"
+                  asp-action="Index"
+                  method="post"
+                  enctype="multipart/form-data"
+                  onsubmit="return validateResume();">
+
+
+                <!-- PDF Upload -->
+                <div class="mb-4">
+
+                    <label class="form-label fw-semibold">
+                        📄 Upload Resume PDF
+                    </label>
+
+                    <input type="file"
+                           name="ResumeFile"
+                           id="ResumeFile"
+                           class="form-control"
+                           accept=".pdf,application/pdf" />
+
+                    <small class="text-muted">
+                        Upload your resume in PDF format.
+                    </small>
+
+                </div>
+
+
+                <!-- OR -->
+                <div class="text-center mb-4">
+                    <span class="fw-bold text-muted">
+                        — OR —
+                    </span>
+                </div>
+
+
+                <!-- Resume Text -->
+                <div class="mb-3">
+
+                    <label class="form-label fw-semibold">
+                        📝 Paste Resume Content
+                    </label>
+
+                    <textarea name="ResumeText"
+                              id="ResumeText"
+                              class="form-control"
+                              rows="12"
+                              placeholder="Paste your complete resume content here...">@ViewBag.ResumeText</textarea>
+
+                </div>
+
+
+                <!-- Error Message -->
+                <div id="resumeError"
+                     class="alert alert-danger d-none">
+
+                    ⚠️ Please upload your resume PDF or paste your
+                    complete resume content.
+
+                </div>
+
+
+                <!-- Analyze Button -->
+                <button type="submit"
+                        class="btn btn-primary">
+                    🔍 Analyze Resume
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- Analysis Result -->
+    @if (ViewBag.ATSScore != null)
+    {
+        <div class="card shadow-sm border-0">
+
+            <div class="card-body p-4">
+
+                <h3 class="fw-bold mb-4">
+                    📊 Resume Analysis Result
+                </h3>
+
+
+                <!-- ATS Score -->
+                <div class="mb-4">
+
+                    <h5 class="fw-bold">
+                        ATS Score
+                    </h5>
+
+                    <div class="progress" style="height: 25px;">
+
+                        <div class="progress-bar"
+                             role="progressbar"
+                             style="width: @ViewBag.ATSScore%;">
+                            @ViewBag.ATSScore%
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Strengths -->
+                <div class="mb-4">
+
+                    <h5 class="fw-bold">
+                        ✅ Strengths
+                    </h5>
+
+                    <p class="text-muted">
+                        @ViewBag.Strengths
+                    </p>
+
+                </div>
+
+
+                <!-- Improvements -->
+                <div class="mb-4">
+
+                    <h5 class="fw-bold">
+                        💡 Suggested Improvements
+                    </h5>
+
+                    <p class="text-muted">
+                        @ViewBag.Improvements
+                    </p>
+
+                </div>
+
+                <!-- AI Insights -->
+                @if (!string.IsNullOrWhiteSpace(ViewBag.AIAnalysis))
+                {
+                    <div class="mb-3 p-4 bg-light rounded border border-primary-subtle">
+                        <h5 class="fw-bold text-primary mb-3">
+                            🤖 AI Career Coach In-Depth Review
+                        </h5>
+                        <div style="white-space: pre-line; line-height: 1.7;" class="text-dark">
+                            @ViewBag.AIAnalysis
+                        </div>
+                    </div>
+                }
+
+            </div>
+
+        </div>
+    }
+
+</div>
+
+
+<script>
+
+    function validateResume() {
+
+        const resumeText =
+            document.getElementById("ResumeText").value.trim();
+
+        const resumeFile =
+            document.getElementById("ResumeFile").files[0];
+
+        const error =
+            document.getElementById("resumeError");
+
+
+        // Nothing entered
+        if (!resumeFile && resumeText.length < 50) {
+
+            error.innerHTML =
+                "⚠️ Please upload your resume PDF or paste your complete resume content.";
+
+            error.classList.remove("d-none");
+
+            return false;
+        }
+
+
+        // PDF validation
+        if (resumeFile) {
+
+            const fileName =
+                resumeFile.name.toLowerCase();
+
+            if (!fileName.endsWith(".pdf")) {
+
+                error.innerHTML =
+                    "⚠️ Please upload a PDF file only.";
+
+                error.classList.remove("d-none");
+
+                return false;
+            }
+        }
+
+
+        // Very short text
+        if (!resumeFile && resumeText.length < 50) {
+
+            error.innerHTML =
+                "⚠️ Please enter your complete resume, not random or incomplete text.";
+
+            error.classList.remove("d-none");
+
+            return false;
+        }
+
+
+        error.classList.add("d-none");
+
+        return true;
+    }
+
+</script>

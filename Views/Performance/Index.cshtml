@@ -1,0 +1,309 @@
+﻿@{
+    ViewData["Title"] = "Performance Dashboard";
+
+    int overallScore = ViewBag.OverallScore ?? 0;
+    int resumeScore = ViewBag.ResumeScore ?? 0;
+    int jobMatchScore = ViewBag.JobMatchScore ?? 0;
+    int interviewScore = ViewBag.InterviewScore ?? 0;
+    int codingScore = ViewBag.CodingScore ?? 0;
+
+    int codingPercentage = (codingScore * 100) / 30;
+}
+
+<div class="container py-5">
+
+    <!-- Header -->
+    <div class="text-center mb-5">
+
+        <h1 class="fw-bold">
+            📊 Performance Dashboard
+        </h1>
+
+        <p class="text-muted">
+            Track your resume, job matching, interview and coding performance.
+        </p>
+
+    </div>
+
+
+    <!-- Overall Score -->
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-body text-center p-5">
+
+            <h5 class="text-muted">
+                Overall Performance
+            </h5>
+
+            <div class="display-1 fw-bold text-primary">
+                @overallScore
+                <span class="fs-3">/100</span>
+            </div>
+
+            <p class="text-muted mb-0">
+                Your combined performance score
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- Score Cards -->
+    <div class="row g-4 mb-4">
+
+
+        <!-- Resume -->
+        <div class="col-md-6 col-lg-3">
+
+            <div class="card h-100 shadow-sm border-0">
+
+                <div class="card-body text-center p-4">
+
+                    <div class="fs-1">
+                        📄
+                    </div>
+
+                    <h5 class="fw-bold mt-2">
+                        Resume
+                    </h5>
+
+                    <h2 class="text-primary">
+                        @resumeScore/100
+                    </h2>
+
+                    <div class="progress mt-3">
+
+                        <div class="progress-bar"
+                             style="width:@resumeScore%">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Job Match -->
+        <div class="col-md-6 col-lg-3">
+
+            <div class="card h-100 shadow-sm border-0">
+
+                <div class="card-body text-center p-4">
+
+                    <div class="fs-1">
+                        🎯
+                    </div>
+
+                    <h5 class="fw-bold mt-2">
+                        Job Match
+                    </h5>
+
+                    <h2 class="text-primary">
+                        @jobMatchScore/100
+                    </h2>
+
+                    <div class="progress mt-3">
+
+                        <div class="progress-bar"
+                             style="width:@jobMatchScore%">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Interview -->
+        <div class="col-md-6 col-lg-3">
+
+            <div class="card h-100 shadow-sm border-0">
+
+                <div class="card-body text-center p-4">
+
+                    <div class="fs-1">
+                        🎤
+                    </div>
+
+                    <h5 class="fw-bold mt-2">
+                        Interview
+                    </h5>
+
+                    <h2 class="text-primary">
+                        @interviewScore/100
+                    </h2>
+
+                    <div class="progress mt-3">
+
+                        <div class="progress-bar"
+                             style="width:@interviewScore%">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Coding -->
+        <div class="col-md-6 col-lg-3">
+
+            <div class="card h-100 shadow-sm border-0">
+
+                <div class="card-body text-center p-4">
+
+                    <div class="fs-1">
+                        💻
+                    </div>
+
+                    <h5 class="fw-bold mt-2">
+                        Coding
+                    </h5>
+
+                    <h2 class="text-primary">
+                        @codingScore/30
+                    </h2>
+
+                    <div class="progress mt-3">
+
+                        <div class="progress-bar"
+                             style="width:@codingPercentage%">
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Performance Feedback -->
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-body p-4">
+
+            <h4 class="fw-bold mb-3">
+                💡 Performance Feedback
+            </h4>
+
+            @if (overallScore >= 85)
+            {
+                <div class="alert alert-success mb-0">
+                    🏆 @ViewBag.Performance
+                </div>
+            }
+            else if (overallScore >= 70)
+            {
+                <div class="alert alert-info mb-0">
+                    ⭐ @ViewBag.Performance
+                </div>
+            }
+            else if (overallScore >= 50)
+            {
+                <div class="alert alert-warning mb-0">
+                    ⚠ @ViewBag.Performance
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-danger mb-0">
+                    📚 @ViewBag.Performance
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+
+    <!-- Improvement Areas -->
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-body p-4">
+
+            <h4 class="fw-bold mb-4">
+                🚀 Areas to Improve
+            </h4>
+
+
+            @if (resumeScore < 70)
+            {
+                <div class="alert alert-warning">
+                    📄 Improve your resume content and ATS compatibility.
+                </div>
+            }
+
+
+            @if (jobMatchScore < 70)
+            {
+                <div class="alert alert-warning">
+                    🎯 Add more relevant skills according to the job description.
+                </div>
+            }
+
+
+            @if (interviewScore < 70)
+            {
+                <div class="alert alert-warning">
+                    🎤 Practice technical and behavioral interview questions.
+                </div>
+            }
+
+
+            @if (codingPercentage < 70)
+            {
+                <div class="alert alert-warning">
+                    💻 Practice coding problems and improve problem-solving skills.
+                </div>
+            }
+
+
+            @if (
+                resumeScore >= 70 &&
+                jobMatchScore >= 70 &&
+                interviewScore >= 70 &&
+                codingPercentage >= 70
+            )
+            {
+                <div class="alert alert-success mb-0">
+                    🎉 Great job! Keep practicing to maintain your performance.
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+
+    <!-- Navigation -->
+    <div class="text-center">
+
+        <a asp-controller="Dashboard"
+           asp-action="Index"
+           class="btn btn-primary btn-lg me-2">
+            🏠 Dashboard
+        </a>
+
+        <a asp-controller="MockInterview"
+           asp-action="Index"
+           class="btn btn-outline-primary btn-lg">
+            🎤 Take Mock Interview
+        </a>
+
+    </div>
+
+</div>

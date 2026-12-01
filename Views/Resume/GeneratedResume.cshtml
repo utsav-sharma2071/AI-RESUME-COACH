@@ -1,0 +1,200 @@
+﻿@{
+    ViewData["Title"] = "Generated Resume";
+}
+
+<div class="container py-5">
+
+    <!-- Top Bar -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2 class="fw-bold">Generated Resume</h2>
+
+        <button onclick="window.print()"
+                class="btn btn-primary">
+            🖨️ Print / Save as PDF
+        </button>
+
+    </div>
+
+
+    <!-- Resume -->
+    <div class="card shadow border-0">
+
+        <div class="card-body p-5">
+
+            <!-- Header -->
+            <div class="text-center mb-4">
+
+                <h1 class="fw-bold">
+                    @ViewBag.FullName
+                </h1>
+
+                <p class="text-muted mb-1">
+                    @ViewBag.Email
+                    |
+                    @ViewBag.Phone
+                    |
+                    @ViewBag.Location
+                </p>
+
+            </div>
+
+            <hr />
+
+
+            <!-- AI Generated Resume Content -->
+            @if (!string.IsNullOrWhiteSpace(ViewBag.AIResponse))
+            {
+                <div class="mb-4">
+
+                    <h4 class="fw-bold mb-3">
+                        AI Enhanced Resume
+                    </h4>
+
+                    <div class="ai-resume-content">
+                        @ViewBag.AIResponse
+                    </div>
+
+                </div>
+            }
+
+
+            <!-- Education -->
+            <div class="mb-4">
+
+                <h4 class="fw-bold">
+                    Education
+                </h4>
+
+                <h5 class="mb-1">
+                    @ViewBag.Degree
+                </h5>
+
+                <p class="mb-1">
+                    @ViewBag.Domain
+                </p>
+
+                <p class="mb-1">
+                    @ViewBag.College
+                </p>
+
+                <p class="text-muted">
+                    Graduation Year: @ViewBag.GraduationYear
+                    |
+                    @ViewBag.Grade
+                </p>
+
+            </div>
+
+
+            <!-- Skills -->
+            @if (!string.IsNullOrWhiteSpace(ViewBag.Skills))
+            {
+                <div class="mb-4">
+
+                    <h4 class="fw-bold">
+                        Skills
+                    </h4>
+
+                    <p>
+                        @ViewBag.Skills
+                    </p>
+
+                </div>
+            }
+
+
+            <!-- Experience -->
+            @if (!string.IsNullOrWhiteSpace(ViewBag.Experience))
+            {
+                <div class="mb-4">
+
+                    <h4 class="fw-bold">
+                        Experience
+                    </h4>
+
+                    <p>
+                        @ViewBag.Experience
+                    </p>
+
+                </div>
+            }
+
+
+            <!-- Projects -->
+            @if (!string.IsNullOrWhiteSpace(ViewBag.Projects))
+            {
+                <div class="mb-4">
+
+                    <h4 class="fw-bold">
+                        Projects
+                    </h4>
+
+                    <p>
+                        @ViewBag.Projects
+                    </p>
+
+                </div>
+            }
+
+
+            <!-- Certifications -->
+            @if (!string.IsNullOrWhiteSpace(ViewBag.Certifications))
+            {
+                <div class="mb-4">
+
+                    <h4 class="fw-bold">
+                        Certifications
+                    </h4>
+
+                    <p>
+                        @ViewBag.Certifications
+                    </p>
+
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Styling -->
+<style>
+
+    .ai-resume-content {
+        white-space: pre-line;
+        line-height: 1.7;
+        font-size: 16px;
+    }
+
+    @@media print {
+
+        body {
+            background: white !important;
+        }
+
+        .btn,
+        nav,
+        footer {
+            display: none !important;
+        }
+
+        .card {
+            box-shadow: none !important;
+            border: none !important;
+        }
+
+        .container {
+            max-width: 100% !important;
+        }
+
+        .ai-resume-content {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+    }
+
+</style>

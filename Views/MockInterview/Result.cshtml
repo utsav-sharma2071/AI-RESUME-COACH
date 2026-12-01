@@ -1,0 +1,365 @@
+﻿@{
+    ViewData["Title"] = "Mock Interview Result";
+
+    int score = ViewBag.Score ?? 0;
+    int codingScore = ViewBag.CodingScore ?? 0;
+
+    int code1Passed = ViewBag.Code1Passed ?? 0;
+    int code2Passed = ViewBag.Code2Passed ?? 0;
+    int code3Passed = ViewBag.Code3Passed ?? 0;
+}
+
+<div class="container py-5">
+
+    <!-- Header -->
+    <div class="text-center mb-5">
+
+        <h1 class="fw-bold">
+            🎉 Mock Interview Completed
+        </h1>
+
+        <p class="text-muted">
+            Here is your interview performance report.
+        </p>
+
+    </div>
+
+
+    <!-- Overall Score -->
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-body text-center p-5">
+
+            <h5 class="text-muted">
+                Overall Interview Score
+            </h5>
+
+            <h1 class="display-2 fw-bold text-primary">
+                @score<span class="fs-3">/100</span>
+            </h1>
+
+            <p class="mb-0">
+                <strong>Job Role:</strong>
+                @ViewBag.JobRole
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- Performance -->
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-body p-4">
+
+            <h4 class="fw-bold mb-3">
+                📊 Performance
+            </h4>
+
+            @if (score >= 90)
+            {
+                <div class="alert alert-success">
+                    🏆 Outstanding performance!
+                    You demonstrated strong communication,
+                    technical knowledge and coding ability.
+                </div>
+            }
+            else if (score >= 75)
+            {
+                <div class="alert alert-success">
+                    ⭐ Excellent performance!
+                    You have a strong technical foundation.
+                </div>
+            }
+            else if (score >= 60)
+            {
+                <div class="alert alert-info">
+                    👍 Good performance!
+                    Your fundamentals are good, but continue
+                    improving technical concepts and coding.
+                </div>
+            }
+            else if (score >= 40)
+            {
+                <div class="alert alert-warning">
+                    ⚠ Average performance.
+                    Focus more on technical concepts,
+                    communication and coding practice.
+                </div>
+            }
+            else
+            {
+                <div class="alert alert-danger">
+                    📚 More preparation is required.
+                    Practice interview questions,
+                    technical concepts and coding regularly.
+                </div>
+            }
+
+        </div>
+
+    </div>
+
+
+    <!-- Coding Score -->
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-body p-4">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+
+                <h4 class="fw-bold mb-0">
+                    💻 Coding Round
+                </h4>
+
+                <span class="badge bg-primary fs-6">
+                    @codingScore / 30
+                </span>
+
+            </div>
+
+
+            <!-- Code 1 -->
+            <div class="border rounded p-3 mb-3">
+
+                <div class="d-flex justify-content-between">
+
+                    <strong>
+                        Q8. Largest Number in Array
+                    </strong>
+
+                    @if (code1Passed == 1)
+                    {
+                        <span class="badge bg-success">
+                            ✅ Passed
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">
+                            ❌ Failed
+                        </span>
+                    }
+
+                </div>
+
+                <small class="text-muted">
+                    Marks: @(code1Passed == 1 ? "10/10" : "0/10")
+                </small>
+
+            </div>
+
+
+            <!-- Code 2 -->
+            <div class="border rounded p-3 mb-3">
+
+                <div class="d-flex justify-content-between">
+
+                    <strong>
+                        Q9. Palindrome String
+                    </strong>
+
+                    @if (code2Passed == 1)
+                    {
+                        <span class="badge bg-success">
+                            ✅ Passed
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">
+                            ❌ Failed
+                        </span>
+                    }
+
+                </div>
+
+                <small class="text-muted">
+                    Marks: @(code2Passed == 1 ? "10/10" : "0/10")
+                </small>
+
+            </div>
+
+
+            <!-- Code 3 -->
+            <div class="border rounded p-3">
+
+                <div class="d-flex justify-content-between">
+
+                    <strong>
+                        Q10. Character Frequency
+                    </strong>
+
+                    @if (code3Passed == 1)
+                    {
+                        <span class="badge bg-success">
+                            ✅ Passed
+                        </span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">
+                            ❌ Failed
+                        </span>
+                    }
+
+                </div>
+
+                <small class="text-muted">
+                    Marks: @(code3Passed == 1 ? "10/10" : "0/10")
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Interview Answers -->
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-body p-4">
+
+            <h4 class="fw-bold mb-4">
+                🎤 Interview Answers
+            </h4>
+
+
+            <div class="mb-4">
+
+                <h6 class="fw-bold">
+                    1. Tell me about yourself
+                </h6>
+
+                <div class="bg-light rounded p-3">
+                    @ViewBag.Answer1
+                </div>
+
+            </div>
+
+
+            <div class="mb-4">
+
+                <h6 class="fw-bold">
+                    2. Why are you interested in this role?
+                </h6>
+
+                <div class="bg-light rounded p-3">
+                    @ViewBag.Answer2
+                </div>
+
+            </div>
+
+
+            <div class="mb-4">
+
+                <h6 class="fw-bold">
+                    3. What are your strengths?
+                </h6>
+
+                <div class="bg-light rounded p-3">
+                    @ViewBag.Answer3
+                </div>
+
+            </div>
+
+
+            <div class="mb-4">
+
+                <h6 class="fw-bold">
+                    4. Explain OOP concepts with an example.
+                </h6>
+
+                <div class="bg-light rounded p-3">
+                    @ViewBag.Answer4
+                </div>
+
+            </div>
+
+
+            <div class="mb-4">
+
+                <h6 class="fw-bold">
+                    5. Difference between MVC and Web API
+                </h6>
+
+                <div class="bg-light rounded p-3">
+                    @ViewBag.Answer5
+                </div>
+
+            </div>
+
+
+            <div class="mb-4">
+
+                <h6 class="fw-bold">
+                    6. What is Entity Framework Core?
+                </h6>
+
+                <div class="bg-light rounded p-3">
+                    @ViewBag.Answer6
+                </div>
+
+            </div>
+
+
+            <div>
+
+                <h6 class="fw-bold">
+                    7. Explain SQL JOINs and their types.
+                </h6>
+
+                <div class="bg-light rounded p-3">
+                    @ViewBag.Answer7
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Feedback -->
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-body p-4">
+
+            <h4 class="fw-bold">
+                📝 Interview Feedback
+            </h4>
+
+            <p class="text-muted mb-0">
+                @ViewBag.Feedback
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- Buttons -->
+    <div class="text-center">
+
+        <a asp-controller="MockInterview"
+           asp-action="Index"
+           class="btn btn-primary btn-lg me-2">
+
+            🔄 Try Again
+
+        </a>
+
+
+        <a asp-controller="Dashboard"
+           asp-action="Index"
+           class="btn btn-outline-secondary btn-lg">
+
+            🏠 Dashboard
+
+        </a>
+
+    </div>
+
+</div>

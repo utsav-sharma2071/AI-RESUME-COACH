@@ -1,0 +1,501 @@
+﻿@{
+    ViewData["Title"] = "AI Resume Generator";
+}
+
+<div class="container py-5">
+
+    <!-- Heading -->
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">📄 AI Resume Generator</h1>
+        <p class="text-muted">
+            Create a professional resume with the help of AI.
+        </p>
+    </div>
+
+
+    <!-- Resume Form -->
+    <div class="card shadow-sm border-0">
+
+        <div class="card-body p-5">
+
+            <form asp-controller="Resume"
+                  asp-action="Index"
+                  method="post">
+
+
+                <!-- Personal Information -->
+                <h4 class="fw-bold mb-4">
+                    👤 Personal Information
+                </h4>
+
+                <div class="row g-3">
+
+                    <!-- Full Name -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">
+                            Full Name
+                        </label>
+
+                        <input type="text"
+                               name="FullName"
+                               class="form-control"
+                               placeholder="Enter your full name"
+                               required />
+                    </div>
+
+
+                    <!-- Email -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">
+                            Email
+                        </label>
+
+                        <input type="email"
+                               name="Email"
+                               id="Email"
+                               class="form-control"
+                               placeholder="example@gmail.com"
+                               required />
+
+                        <small id="emailError"
+                               class="text-danger">
+                        </small>
+                    </div>
+
+
+                    <!-- Phone -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">
+                            Phone
+                        </label>
+
+                        <input type="text"
+                               name="Phone"
+                               id="Phone"
+                               class="form-control"
+                               placeholder="Enter 10 digit phone number"
+                               maxlength="10"
+                               required />
+
+                        <small id="phoneError"
+                               class="text-danger">
+                        </small>
+                    </div>
+
+
+                    <!-- Location -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">
+                            City
+                        </label>
+
+                        <select name="Location"
+                                class="form-select"
+                                required>
+
+                            <option value="">
+                                Select City
+                            </option>
+
+                            <option>Delhi</option>
+                            <option>Faridabad</option>
+                            <option>Gurugram</option>
+                            <option>Noida</option>
+                            <option>Ghaziabad</option>
+                            <option>Chandigarh</option>
+                            <option>Jaipur</option>
+                            <option>Mumbai</option>
+                            <option>Bangalore</option>
+                            <option>Hyderabad</option>
+                            <option>Pune</option>
+                            <option>Chennai</option>
+                            <option>Kolkata</option>
+                            <option>Other</option>
+
+                        </select>
+                    </div>
+
+
+                    <!-- Summary -->
+                    <div class="col-12">
+                        <label class="form-label fw-semibold">
+                            Professional Summary
+                        </label>
+
+                        <textarea name="Summary"
+                                  class="form-control"
+                                  rows="4"
+                                  placeholder="Write a short professional summary..."></textarea>
+                    </div>
+
+                </div>
+
+
+                <hr class="my-5" />
+
+
+                <!-- Education -->
+                <h4 class="fw-bold mb-4">
+                    🎓 Education
+                </h4>
+
+                <div class="row g-3">
+
+                    <!-- Degree -->
+                    <div class="col-md-6">
+
+                        <label class="form-label fw-semibold">
+                            Degree
+                        </label>
+
+                        <select name="Degree"
+                                id="Degree"
+                                class="form-select"
+                                required>
+
+                            <option value="">
+                                Select Degree
+                            </option>
+
+                            <option>B.Tech</option>
+                            <option>BCA</option>
+                            <option>B.Sc</option>
+                            <option>MCA</option>
+                            <option>M.Tech</option>
+                            <option>MBA</option>
+                            <option>BBA</option>
+                            <option>B.Com</option>
+                            <option>Other</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Domain -->
+                    <div class="col-md-6">
+
+                        <label class="form-label fw-semibold">
+                            Domain / Specialization
+                        </label>
+
+                        <select name="Domain"
+                                id="Domain"
+                                class="form-select"
+                                required>
+
+                            <option value="">
+                                Select Domain
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- College -->
+                    <div class="col-md-6">
+
+                        <label class="form-label fw-semibold">
+                            College / University
+                        </label>
+
+                        <input type="text"
+                               name="College"
+                               class="form-control"
+                               placeholder="Enter college/university"
+                               required />
+
+                    </div>
+
+
+                    <!-- Graduation Year -->
+                    <div class="col-md-3">
+
+                        <label class="form-label fw-semibold">
+                            Graduation Year
+                        </label>
+
+                        <select name="GraduationYear"
+                                class="form-select"
+                                required>
+
+                            <option value="">
+                                Select Year
+                            </option>
+
+                            @for (int year = 2020; year <= 2035; year++)
+                            {
+                                <option value="@year">
+                                    @year
+                                </option>
+                            }
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- Grade -->
+                    <div class="col-md-3">
+
+                        <label class="form-label fw-semibold">
+                            CGPA / Percentage
+                        </label>
+
+                        <input type="text"
+                               name="Grade"
+                               class="form-control"
+                               placeholder="e.g. 8.2 CGPA" />
+
+                    </div>
+
+                </div>
+
+
+                <hr class="my-5" />
+
+
+                <!-- Skills -->
+                <h4 class="fw-bold mb-4">
+                    💻 Skills
+                </h4>
+
+                <textarea name="Skills"
+                          class="form-control"
+                          rows="4"
+                          placeholder="Example: C#, .NET, SQL, Python, Excel, Power BI..."></textarea>
+
+
+                <hr class="my-5" />
+
+
+                <!-- Experience -->
+                <h4 class="fw-bold mb-4">
+                    💼 Experience
+                </h4>
+
+                <textarea name="Experience"
+                          class="form-control"
+                          rows="5"
+                          placeholder="Enter your internship or work experience..."></textarea>
+
+
+                <hr class="my-5" />
+
+
+                <!-- Projects -->
+                <h4 class="fw-bold mb-4">
+                    🚀 Projects
+                </h4>
+
+                <textarea name="Projects"
+                          class="form-control"
+                          rows="5"
+                          placeholder="Describe your academic or personal projects..."></textarea>
+
+
+                <hr class="my-5" />
+
+
+                <!-- Certifications -->
+                <h4 class="fw-bold mb-4">
+                    📜 Certifications
+                </h4>
+
+                <textarea name="Certifications"
+                          class="form-control"
+                          rows="4"
+                          placeholder="Enter your certifications..."></textarea>
+
+
+                <!-- Generate Button -->
+                <div class="text-center mt-5">
+
+                    <button type="submit"
+                            class="btn btn-primary btn-lg px-5">
+                        ✨ Generate Resume with AI
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- JavaScript -->
+<script>
+
+    // Email Validation
+    const emailInput = document.getElementById("Email");
+    const emailError = document.getElementById("emailError");
+
+    emailInput.addEventListener("input", function() {
+
+        const emailPattern =
+            /^[^\s@@]+@@[^\s@@]+\.[^\s@@]+$/;
+
+        if (!emailPattern.test(emailInput.value)) {
+
+            emailError.textContent =
+                "Please enter a valid email address.";
+
+        }
+        else {
+
+            emailError.textContent = "";
+
+        }
+
+    });
+
+
+    // Phone Validation
+    const phoneInput = document.getElementById("Phone");
+    const phoneError = document.getElementById("phoneError");
+
+    phoneInput.addEventListener("input", function() {
+
+        phoneInput.value =
+            phoneInput.value.replace(/\D/g, "");
+
+        if (phoneInput.value.length !== 10) {
+
+            phoneError.textContent =
+                "Phone number must contain 10 digits.";
+
+        }
+        else {
+
+            phoneError.textContent = "";
+
+        }
+
+    });
+
+
+    // Domain Data
+    const domains = {
+
+        "B.Tech": [
+            "Computer Science Engineering",
+            "Information Technology",
+            "Artificial Intelligence & Machine Learning",
+            "Data Science",
+            "Cyber Security",
+            "Electronics & Communication",
+            "Electrical Engineering",
+            "Mechanical Engineering",
+            "Civil Engineering"
+        ],
+
+        "BCA": [
+            "Computer Applications",
+            "Artificial Intelligence",
+            "Data Science",
+            "Cloud Computing",
+            "Cyber Security",
+            "Web Development"
+        ],
+
+        "B.Sc": [
+            "Computer Science",
+            "Information Technology",
+            "Data Science",
+            "Mathematics",
+            "Physics",
+            "Chemistry",
+            "Biotechnology"
+        ],
+
+        "MCA": [
+            "Computer Applications",
+            "Artificial Intelligence & Machine Learning",
+            "Data Science",
+            "Cyber Security",
+            "Cloud Computing",
+            "Software Engineering"
+        ],
+
+        "M.Tech": [
+            "Computer Science Engineering",
+            "Artificial Intelligence & Machine Learning",
+            "Data Science",
+            "Cyber Security",
+            "Software Engineering",
+            "Information Technology"
+        ],
+
+        "MBA": [
+            "Finance",
+            "Marketing",
+            "Human Resources",
+            "Business Analytics",
+            "International Business",
+            "Operations",
+            "Information Technology"
+        ],
+
+        "BBA": [
+            "Finance",
+            "Marketing",
+            "Human Resources",
+            "Business Analytics",
+            "International Business",
+            "Digital Marketing"
+        ],
+
+        "B.Com": [
+            "Accounting",
+            "Finance",
+            "Banking and Insurance",
+            "Taxation",
+            "Business Analytics",
+            "Economics"
+        ],
+
+        "Other": [
+            "General",
+            "Other Specialization"
+        ]
+
+    };
+
+
+    // Degree Change
+    document.getElementById("Degree")
+        .addEventListener("change", function() {
+
+            const degree = this.value;
+
+            const domainDropdown =
+                document.getElementById("Domain");
+
+            domainDropdown.innerHTML =
+                '<option value="">Select Domain</option>';
+
+
+            if (domains[degree]) {
+
+                domains[degree].forEach(function(domain) {
+
+                    const option =
+                        document.createElement("option");
+
+                    option.value = domain;
+                    option.textContent = domain;
+
+                    domainDropdown.appendChild(option);
+
+                });
+
+            }
+
+        });
+
+</script>

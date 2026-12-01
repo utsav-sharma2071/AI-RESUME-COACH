@@ -1,0 +1,343 @@
+﻿@{
+    ViewData["Title"] = "Job Match";
+}
+
+<div class="container py-5">
+
+    <!-- Heading -->
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">🎯 Job Match</h1>
+
+        <p class="text-muted">
+            Enter a job role or add a job description and compare it
+            with your resume.
+        </p>
+    </div>
+
+
+    <!-- Input Card -->
+    <div class="card shadow-sm border-0 mb-4">
+
+        <div class="card-body p-5">
+
+            <form asp-controller="JobMatch"
+                  asp-action="Index"
+                  method="post"
+                  enctype="multipart/form-data"
+                  onsubmit="return validateJobMatch();">
+
+
+                <!-- Resume PDF -->
+                <div class="mb-4">
+
+                    <label class="form-label fw-bold">
+                        📄 Upload Resume PDF
+                    </label>
+
+                    <input type="file"
+                           name="ResumeFile"
+                           id="ResumeFile"
+                           class="form-control"
+                           accept=".pdf,application/pdf" />
+
+                    <small class="text-muted">
+                        Upload your resume in PDF format.
+                    </small>
+
+                </div>
+
+
+                <div class="text-center mb-4">
+                    <span class="fw-bold text-muted">
+                        — OR —
+                    </span>
+                </div>
+
+
+                <!-- Resume Text -->
+                <div class="mb-4">
+
+                    <label class="form-label fw-bold">
+                        📝 Paste Resume Content
+                    </label>
+
+                    <textarea name="ResumeText"
+                              id="ResumeText"
+                              class="form-control"
+                              rows="8"
+                              placeholder="Paste your resume content here...">@ViewBag.ResumeText</textarea>
+
+                </div>
+
+
+                <!-- Job Role -->
+                <div class="mb-4">
+
+                    <label class="form-label fw-bold">
+                        💼 Job Role
+                    </label>
+
+                    <input type="text"
+                           name="JobRole"
+                           id="JobRole"
+                           class="form-control"
+                           value="@ViewBag.JobRole"
+                           placeholder="Example: Data Analyst, Software Developer, Business Analyst"
+                           required />
+
+                    <small class="text-muted">
+                        Enter only the role if you don't have the complete job description.
+                    </small>
+
+                </div>
+
+
+                <!-- Job Description -->
+                <div class="mb-4">
+
+                    <label class="form-label fw-bold">
+                        📋 Job Description
+                        <span class="text-muted">
+                            (Optional)
+                        </span>
+                    </label>
+
+                    <textarea name="JobDescription"
+                              id="JobDescription"
+                              class="form-control"
+                              rows="8"
+                              placeholder="Paste the complete job description here if available...">@ViewBag.JobDescription</textarea>
+
+                    <small class="text-muted">
+                        Optional — the system can identify requirements from the job role itself.
+                    </small>
+
+                </div>
+
+
+                <!-- Server Error -->
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger">
+                        ⚠️ @ViewBag.Error
+                    </div>
+                }
+
+
+                <!-- JavaScript Error -->
+                <div id="jobMatchError"
+                     class="alert alert-danger d-none">
+                </div>
+
+
+                <!-- Submit -->
+                <div class="text-center">
+
+                    <button type="submit"
+                            class="btn btn-primary btn-lg px-5">
+                        🎯 Check Job Match
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- Results -->
+    @if (ViewBag.MatchScore != null)
+    {
+        <div class="card shadow-sm border-0">
+
+            <div class="card-body p-5">
+
+                <h2 class="fw-bold mb-4">
+                    📊 Job Match Result
+                </h2>
+
+
+                <!-- Role -->
+                <div class="mb-4">
+
+                    <h5 class="fw-bold">
+                        💼 Selected Role
+                    </h5>
+
+                    <p class="text-muted">
+                        @ViewBag.JobRole
+                    </p>
+
+                </div>
+
+
+                <!-- Match Score -->
+                <div class="mb-5">
+
+                    <h5 class="fw-bold mb-3">
+                        Match Score
+                    </h5>
+
+                    <div class="progress"
+                         style="height: 30px;">
+
+                        <div class="progress-bar"
+                             role="progressbar"
+                             style="width: @ViewBag.MatchScore%;">
+                            @ViewBag.MatchScore%
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Matching Skills -->
+                <div class="mb-4">
+
+                    <h5 class="fw-bold">
+                        ✅ Matching Skills
+                    </h5>
+
+                    @if (!string.IsNullOrWhiteSpace(
+                        ViewBag.MatchingSkills))
+                    {
+                        <p class="text-muted">
+                            @ViewBag.MatchingSkills
+                        </p>
+                    }
+                    else
+                    {
+                        <p class="text-muted">
+                            No matching skills found.
+                        </p>
+                    }
+
+                </div>
+
+
+                <!-- Missing Skills -->
+                <div class="mb-4">
+
+                    <h5 class="fw-bold">
+                        ❌ Missing Skills
+                    </h5>
+
+                    @if (!string.IsNullOrWhiteSpace(
+                        ViewBag.MissingSkills))
+                    {
+                        <p class="text-muted">
+                            @ViewBag.MissingSkills
+                        </p>
+                    }
+                    else
+                    {
+                        <p class="text-muted">
+                            No major missing skills detected.
+                        </p>
+                    }
+
+                </div>
+
+
+                <!-- Suggestions -->
+                <div>
+
+                    <h5 class="fw-bold">
+                        💡 Suggestions
+                    </h5>
+
+                    <p class="text-muted">
+                        @ViewBag.Suggestions
+                    </p>
+
+                </div>
+
+                <!-- AI Fit Analysis -->
+                @if (!string.IsNullOrWhiteSpace(ViewBag.AIMatchAnalysis))
+                {
+                    <div class="mt-4 p-4 bg-light rounded border border-info-subtle">
+                        <h5 class="fw-bold text-primary mb-3">
+                            🤖 AI Strategic Fit & Resume Optimization Advice
+                        </h5>
+                        <div style="white-space: pre-line; line-height: 1.7;" class="text-dark">
+                            @ViewBag.AIMatchAnalysis
+                        </div>
+                    </div>
+                }
+
+            </div>
+
+        </div>
+    }
+
+</div>
+
+
+<script>
+
+    function validateJobMatch() {
+
+        const resumeFile =
+            document.getElementById("ResumeFile").files[0];
+
+        const resumeText =
+            document.getElementById("ResumeText").value.trim();
+
+        const jobRole =
+            document.getElementById("JobRole").value.trim();
+
+        const error =
+            document.getElementById("jobMatchError");
+
+
+        // Resume validation
+        if (!resumeFile && resumeText.length < 50) {
+
+            error.textContent =
+                "⚠️ Please upload your resume PDF or paste your resume content.";
+
+            error.classList.remove("d-none");
+
+            return false;
+        }
+
+
+        // PDF validation
+        if (resumeFile) {
+
+            const fileName =
+                resumeFile.name.toLowerCase();
+
+            if (!fileName.endsWith(".pdf")) {
+
+                error.textContent =
+                    "⚠️ Please upload a PDF file only.";
+
+                error.classList.remove("d-none");
+
+                return false;
+            }
+        }
+
+
+        // Job role validation
+        if (jobRole.length < 2) {
+
+            error.textContent =
+                "⚠️ Please enter a job role.";
+
+            error.classList.remove("d-none");
+
+            return false;
+        }
+
+
+        error.classList.add("d-none");
+
+        return true;
+    }
+
+</script>

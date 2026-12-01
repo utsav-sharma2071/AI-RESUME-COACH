@@ -1,0 +1,1060 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<style>
+
+    /* =========================================
+           DASHBOARD
+        ========================================= */
+
+    .dashboard-page {
+        max-width: 1400px;
+        margin: auto;
+    }
+
+
+    /* =========================================
+           HERO SECTION
+        ========================================= */
+
+    .hero-section {
+        background: linear-gradient(135deg, #0f172a, #164e63);
+        border-radius: 24px;
+        padding: 42px;
+        color: white;
+        position: relative;
+        overflow: hidden;
+        margin-bottom: 32px;
+        min-height: 320px;
+        display: flex;
+        align-items: center;
+    }
+
+        .hero-section::before {
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            border: 70px solid rgba(34, 211, 238, 0.08);
+            right: -100px;
+            top: -120px;
+        }
+
+        .hero-section::after {
+            content: "";
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(34, 211, 238, 0.05);
+            left: 45%;
+            bottom: -120px;
+        }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 650px;
+    }
+
+    .hero-badge {
+        display: inline-block;
+        background: rgba(34, 211, 238, 0.12);
+        border: 1px solid rgba(34, 211, 238, 0.35);
+        color: #67e8f9;
+        padding: 7px 14px;
+        border-radius: 30px;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 18px;
+    }
+
+    .hero-content h1 {
+        font-size: 42px;
+        line-height: 1.15;
+        font-weight: 800;
+        margin-bottom: 18px;
+    }
+
+        .hero-content h1 span {
+            color: #22d3ee;
+        }
+
+    .hero-content p {
+        color: #cbd5e1;
+        font-size: 16px;
+        line-height: 1.7;
+        margin-bottom: 25px;
+        max-width: 590px;
+    }
+
+    .hero-button {
+        display: inline-block;
+        background: #06b6d4;
+        color: white;
+        text-decoration: none;
+        padding: 11px 22px;
+        border-radius: 10px;
+        font-weight: 600;
+        margin-right: 10px;
+        transition: 0.25s ease;
+    }
+
+        .hero-button:hover {
+            background: #0891b2;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .hero-button-outline {
+        display: inline-block;
+        color: #67e8f9;
+        text-decoration: none;
+        border: 1px solid rgba(103, 232, 249, 0.5);
+        padding: 10px 22px;
+        border-radius: 10px;
+        font-weight: 600;
+        transition: 0.25s ease;
+    }
+
+        .hero-button-outline:hover {
+            background: rgba(34, 211, 238, 0.1);
+            color: white;
+        }
+
+
+    /* =========================================
+           HERO VISUAL
+        ========================================= */
+
+    .hero-visual {
+        position: absolute;
+        right: 55px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 280px;
+        height: 230px;
+    }
+
+    .ai-circle {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        background: rgba(34, 211, 238, 0.08);
+        border: 2px solid rgba(34, 211, 238, 0.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 65px;
+        position: absolute;
+        right: 50px;
+        top: 35px;
+        box-shadow: 0 0 50px rgba(34, 211, 238, 0.15);
+    }
+
+    .floating-card {
+        position: absolute;
+        background: rgba(255,255,255,0.96);
+        color: #0f172a;
+        border-radius: 12px;
+        padding: 12px 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+        .floating-card.one {
+            left: 0;
+            top: 20px;
+        }
+
+        .floating-card.two {
+            right: 0;
+            bottom: 20px;
+        }
+
+        .floating-card.three {
+            left: 15px;
+            bottom: 0;
+        }
+
+    .floating-icon {
+        color: #0891b2;
+        font-size: 18px;
+        margin-right: 5px;
+    }
+
+
+    /* =========================================
+           SECTION TITLE
+        ========================================= */
+
+    .section-heading {
+        margin-bottom: 20px;
+    }
+
+        .section-heading h3 {
+            color: #0f172a;
+            font-weight: 750;
+            margin-bottom: 5px;
+        }
+
+        .section-heading p {
+            color: #64748b;
+            margin: 0;
+            font-size: 14px;
+        }
+
+
+    /* =========================================
+           SCORE CARDS
+        ========================================= */
+
+    .score-card {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 17px;
+        padding: 22px;
+        height: 100%;
+        box-shadow: 0 7px 20px rgba(15, 23, 42, 0.05);
+        transition: 0.25s ease;
+    }
+
+        .score-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 25px rgba(15, 23, 42, 0.1);
+        }
+
+    .score-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .score-icon {
+        width: 45px;
+        height: 45px;
+        background: #ecfeff;
+        color: #0891b2;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 21px;
+    }
+
+    .score-label {
+        color: #64748b;
+        font-size: 13px;
+        margin-top: 15px;
+    }
+
+    .score-value {
+        color: #0f172a;
+        font-size: 27px;
+        font-weight: 750;
+    }
+
+    .score-status {
+        color: #0891b2;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+
+    /* =========================================
+           CAREER TOOLS
+        ========================================= */
+
+    .tool-card {
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 18px;
+        padding: 25px;
+        height: 100%;
+        box-shadow: 0 7px 20px rgba(15, 23, 42, 0.05);
+        transition: all 0.25s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .tool-card:hover {
+            transform: translateY(-6px);
+            border-color: #22d3ee;
+            box-shadow: 0 15px 30px rgba(15, 23, 42, 0.1);
+        }
+
+        .tool-card::after {
+            content: "";
+            position: absolute;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: #ecfeff;
+            right: -30px;
+            top: -30px;
+        }
+
+    .tool-icon {
+        width: 55px;
+        height: 55px;
+        border-radius: 14px;
+        background: #ecfeff;
+        color: #0891b2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 25px;
+        margin-bottom: 18px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .tool-card h5 {
+        color: #0f172a;
+        font-weight: 700;
+        margin-bottom: 9px;
+    }
+
+    .tool-card p {
+        color: #64748b;
+        font-size: 13px;
+        line-height: 1.6;
+        min-height: 42px;
+    }
+
+    .tool-link {
+        color: #0891b2;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 700;
+    }
+
+        .tool-link:hover {
+            color: #0e7490;
+        }
+
+
+    /* =========================================
+           CAREER JOURNEY
+        ========================================= */
+
+    .journey-box {
+        background: #0f172a;
+        border-radius: 20px;
+        padding: 30px;
+        color: white;
+    }
+
+    .journey-title {
+        font-size: 22px;
+        font-weight: 700;
+        margin-bottom: 25px;
+    }
+
+    .journey-steps {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .journey-step {
+        text-align: center;
+        flex: 1;
+    }
+
+    .journey-circle {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: #164e63;
+        border: 1px solid #22d3ee;
+        color: #67e8f9;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 10px;
+        font-size: 20px;
+    }
+
+    .journey-step span {
+        color: #cbd5e1;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .journey-arrow {
+        color: #22d3ee;
+        font-size: 20px;
+    }
+
+
+    /* =========================================
+           FINAL CTA
+        ========================================= */
+
+    .cta-box {
+        margin-top: 32px;
+        margin-bottom: 10px;
+        background: linear-gradient(135deg, #164e63, #0f172a);
+        border-radius: 20px;
+        padding: 35px;
+        text-align: center;
+        color: white;
+    }
+
+        .cta-box h3 {
+            font-weight: 750;
+            margin-bottom: 10px;
+        }
+
+        .cta-box p {
+            color: #cbd5e1;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+
+    /* =========================================
+           RESPONSIVE
+        ========================================= */
+
+    @@media (max-width: 1000px) {
+
+        .hero-visual {
+            opacity: 0.25;
+            right: 20px;
+        }
+
+        .hero-content {
+            max-width: 100%;
+        }
+    }
+
+    @@media (max-width: 768px) {
+
+        .hero-section {
+            padding: 30px 25px;
+        }
+
+        .hero-content h1 {
+            font-size: 32px;
+        }
+
+        .hero-visual {
+            display: none;
+        }
+
+        .journey-steps {
+            flex-direction: column;
+        }
+
+        .journey-arrow {
+            transform: rotate(90deg);
+        }
+    }
+
+</style>
+
+
+<div class="dashboard-page">
+
+
+    <!-- =========================================
+         HERO
+    ========================================= -->
+
+    <section class="hero-section">
+
+        <div class="hero-content">
+
+            <div class="hero-badge">
+                ✦ AI-Powered Career Platform
+            </div>
+
+            <h1>
+                Your Resume Gets You Noticed.
+                <span>Your Skills Get You Hired.</span>
+            </h1>
+
+            <p>
+                Build a powerful resume, analyze your ATS readiness,
+                discover job matches and practice interviews —
+                all from one intelligent career platform.
+            </p>
+
+            <a asp-controller="Resume"
+               asp-action="Index"
+               class="hero-button">
+
+                Build My Resume →
+
+            </a>
+
+            <a asp-controller="MockInterview"
+               asp-action="Index"
+               class="hero-button-outline">
+
+                Practice Interview
+
+            </a>
+
+        </div>
+
+
+        <!-- AI VISUAL -->
+
+        <div class="hero-visual">
+
+            <div class="floating-card one">
+
+                <span class="floating-icon">📄</span>
+
+                Resume Ready
+
+            </div>
+
+
+            <div class="ai-circle">
+
+                🤖
+
+            </div>
+
+
+            <div class="floating-card two">
+
+                <span class="floating-icon">🎯</span>
+
+                Job Match
+
+            </div>
+
+
+            <div class="floating-card three">
+
+                <span class="floating-icon">📊</span>
+
+                Career Growth
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         PERFORMANCE
+    ========================================= -->
+
+    <div class="section-heading">
+
+        <h3>
+            Your Career at a Glance
+        </h3>
+
+        <p>
+            Track your progress across the major career preparation areas.
+        </p>
+
+    </div>
+
+
+    <div class="row g-4 mb-5">
+
+
+        <!-- Resume -->
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="score-card">
+
+                <div class="score-top">
+
+                    <div class="score-icon">
+                        📄
+                    </div>
+
+                    <span class="score-status">
+                        Resume
+                    </span>
+
+                </div>
+
+                <div class="score-label">
+                    Resume Score
+                </div>
+
+                <div class="score-value">
+                    0%
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Job Match -->
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="score-card">
+
+                <div class="score-top">
+
+                    <div class="score-icon">
+                        🎯
+                    </div>
+
+                    <span class="score-status">
+                        Matching
+                    </span>
+
+                </div>
+
+                <div class="score-label">
+                    Job Match
+                </div>
+
+                <div class="score-value">
+                    0%
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Interview -->
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="score-card">
+
+                <div class="score-top">
+
+                    <div class="score-icon">
+                        🤖
+                    </div>
+
+                    <span class="score-status">
+                        Practice
+                    </span>
+
+                </div>
+
+                <div class="score-label">
+                    Interview Score
+                </div>
+
+                <div class="score-value">
+                    0%
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Coding -->
+
+        <div class="col-md-6 col-xl-3">
+
+            <div class="score-card">
+
+                <div class="score-top">
+
+                    <div class="score-icon">
+                        💻
+                    </div>
+
+                    <span class="score-status">
+                        Coding
+                    </span>
+
+                </div>
+
+                <div class="score-label">
+                    Coding Score
+                </div>
+
+                <div class="score-value">
+                    0%
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         CAREER TOOLS
+    ========================================= -->
+
+    <div class="section-heading">
+
+        <h3>
+            Everything You Need to Get Hired
+        </h3>
+
+        <p>
+            Powerful tools to help you prepare for your next opportunity.
+        </p>
+
+    </div>
+
+
+    <div class="row g-4 mb-5">
+
+
+        <!-- Resume Generator -->
+
+        <div class="col-md-6 col-xl-4">
+
+            <div class="tool-card">
+
+                <div class="tool-icon">
+                    📄
+                </div>
+
+                <h5>
+                    AI Resume Generator
+                </h5>
+
+                <p>
+                    Create a professional resume using your
+                    education, skills, projects and experience.
+                </p>
+
+                <a asp-controller="Resume"
+                   asp-action="Index"
+                   class="tool-link">
+
+                    Create Resume →
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Resume Analyzer -->
+
+        <div class="col-md-6 col-xl-4">
+
+            <div class="tool-card">
+
+                <div class="tool-icon">
+                    🔍
+                </div>
+
+                <h5>
+                    Resume Analyzer
+                </h5>
+
+                <p>
+                    Check your ATS score and discover strengths
+                    and areas that need improvement.
+                </p>
+
+                <a asp-controller="ResumeAnalyzer"
+                   asp-action="Index"
+                   class="tool-link">
+
+                    Analyze Resume →
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Job Match -->
+
+        <div class="col-md-6 col-xl-4">
+
+            <div class="tool-card">
+
+                <div class="tool-icon">
+                    🎯
+                </div>
+
+                <h5>
+                    Job Match
+                </h5>
+
+                <p>
+                    Compare your resume with a job description
+                    and identify matching and missing skills.
+                </p>
+
+                <a asp-controller="JobMatch"
+                   asp-action="Index"
+                   class="tool-link">
+
+                    Match a Job →
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Interview Coach -->
+
+        <div class="col-md-6 col-xl-4">
+
+            <div class="tool-card">
+
+                <div class="tool-icon">
+                    🤖
+                </div>
+
+                <h5>
+                    AI Interview Coach
+                </h5>
+
+                <p>
+                    Practice common interview questions and
+                    improve your answers with structured feedback.
+                </p>
+
+                <a asp-controller="InterviewCoach"
+                   asp-action="Index"
+                   class="tool-link">
+
+                    Practice Interview →
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Mock Interview -->
+
+        <div class="col-md-6 col-xl-4">
+
+            <div class="tool-card">
+
+                <div class="tool-icon">
+                    🎥
+                </div>
+
+                <h5>
+                    Mock Interview
+                </h5>
+
+                <p>
+                    Experience a realistic interview with
+                    camera, microphone and coding challenges.
+                </p>
+
+                <a asp-controller="MockInterview"
+                   asp-action="Index"
+                   class="tool-link">
+
+                    Start Mock Interview →
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- Performance -->
+
+        <div class="col-md-6 col-xl-4">
+
+            <div class="tool-card">
+
+                <div class="tool-icon">
+                    📊
+                </div>
+
+                <h5>
+                    Performance Dashboard
+                </h5>
+
+                <p>
+                    Track your resume, job match, interview
+                    and coding performance over time.
+                </p>
+
+                <a asp-controller="Performance"
+                   asp-action="Index"
+                   class="tool-link">
+
+                    View Performance →
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         CAREER JOURNEY
+    ========================================= -->
+
+    <div class="journey-box">
+
+        <div class="journey-title">
+
+            Your Career Preparation Journey 🚀
+
+        </div>
+
+
+        <div class="journey-steps">
+
+
+            <div class="journey-step">
+
+                <div class="journey-circle">
+                    📄
+                </div>
+
+                <span>
+                    Build Resume
+                </span>
+
+            </div>
+
+
+            <div class="journey-arrow">
+                →
+            </div>
+
+
+            <div class="journey-step">
+
+                <div class="journey-circle">
+                    🔍
+                </div>
+
+                <span>
+                    Analyze
+                </span>
+
+            </div>
+
+
+            <div class="journey-arrow">
+                →
+            </div>
+
+
+            <div class="journey-step">
+
+                <div class="journey-circle">
+                    🎯
+                </div>
+
+                <span>
+                    Match Jobs
+                </span>
+
+            </div>
+
+
+            <div class="journey-arrow">
+                →
+            </div>
+
+
+            <div class="journey-step">
+
+                <div class="journey-circle">
+                    🤖
+                </div>
+
+                <span>
+                    Practice
+                </span>
+
+            </div>
+
+
+            <div class="journey-arrow">
+                →
+            </div>
+
+
+            <div class="journey-step">
+
+                <div class="journey-circle">
+                    🎥
+                </div>
+
+                <span>
+                    Mock Interview
+                </span>
+
+            </div>
+
+
+            <div class="journey-arrow">
+                →
+            </div>
+
+
+            <div class="journey-step">
+
+                <div class="journey-circle">
+                    🚀
+                </div>
+
+                <span>
+                    Get Hired
+                </span>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         FINAL CTA
+    ========================================= -->
+
+    <div class="cta-box">
+
+        <h3>
+            Ready to Level Up Your Career?
+        </h3>
+
+        <p>
+            Build your resume, sharpen your skills and become
+            interview-ready with AI Resume Coach.
+        </p>
+
+        <a asp-controller="Resume"
+           asp-action="Index"
+           class="hero-button">
+
+            Start Your Journey →
+
+        </a>
+
+    </div>
+
+
+</div>

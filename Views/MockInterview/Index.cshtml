@@ -1,0 +1,1271 @@
+﻿@{
+    ViewData["Title"] = "Mock Interview";
+}
+
+<div class="container py-4">
+
+    <!-- Header -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="fw-bold">🎥 Mock Interview</h1>
+            <p class="text-muted mb-0">
+                Test your communication, technical knowledge and coding skills.
+            </p>
+        </div>
+
+        <div class="alert alert-danger fw-bold mb-0">
+            ⏱ Time Left:
+            <span id="timer">10:00</span>
+        </div>
+    </div>
+
+
+    <!-- Camera / Microphone Status -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+
+            <h5 class="fw-bold">🎥 Interview Environment</h5>
+
+            <p id="cameraStatus" class="text-muted">
+                Requesting camera and microphone permission...
+            </p>
+
+            <video id="cameraPreview"
+                   autoplay
+                   muted
+                   playsinline
+                   style="display:none;">
+            </video>
+
+        </div>
+    </div>
+
+
+    <form asp-controller="MockInterview"
+          asp-action="Index"
+          method="post"
+          id="mockInterviewForm">
+
+        <!-- Job Role -->
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-body">
+
+                <h4 class="fw-bold mb-3">Select Job Role</h4>
+
+                <select name="JobRole"
+                        id="jobRole"
+                        class="form-select"
+                        required>
+
+                    <option value="">-- Select Job Role --</option>
+
+                    <option value="Software Developer">
+                        Software Developer
+                    </option>
+
+                    <option value="Data Analyst">
+                        Data Analyst
+                    </option>
+
+                    <option value="Business Analyst">
+                        Business Analyst
+                    </option>
+
+                    <option value="ML Engineer">
+                        ML Engineer
+                    </option>
+
+                    <option value="Frontend Developer">
+                        Frontend Developer
+                    </option>
+
+                    <option value="Backend Developer">
+                        Backend Developer
+                    </option>
+
+                </select>
+
+            </div>
+        </div>
+
+
+        <!-- General + Technical Questions -->
+        <div class="card shadow-sm border-0 mb-4">
+
+            <div class="card-body">
+
+                <h3 class="fw-bold mb-4">
+                    🎤 Interview Questions
+                </h3>
+
+
+                <!-- Question 1 -->
+                <div class="mb-4">
+
+                    <label class="fw-bold">
+                        1. Tell me about yourself.
+                    </label>
+
+                    <textarea name="Answer1"
+                              id="Answer1"
+                              class="form-control mt-2"
+                              rows="4"
+                              placeholder="Type your answer or use voice input..."
+                              required></textarea>
+
+                    <button type="button"
+                            class="btn btn-outline-primary btn-sm mt-2"
+                            onclick="startVoice('Answer1')">
+                        🎙 Speak Answer
+                    </button>
+
+                </div>
+
+
+                <!-- Question 2 -->
+                <div class="mb-4">
+
+                    <label class="fw-bold">
+                        2. Why are you interested in this role?
+                    </label>
+
+                    <textarea name="Answer2"
+                              id="Answer2"
+                              class="form-control mt-2"
+                              rows="4"
+                              placeholder="Type your answer..."
+                              required></textarea>
+
+                    <button type="button"
+                            class="btn btn-outline-primary btn-sm mt-2"
+                            onclick="startVoice('Answer2')">
+                        🎙 Speak Answer
+                    </button>
+
+                </div>
+
+
+                <!-- Question 3 -->
+                <div class="mb-4">
+
+                    <label class="fw-bold">
+                        3. What are your strengths?
+                    </label>
+
+                    <textarea name="Answer3"
+                              id="Answer3"
+                              class="form-control mt-2"
+                              rows="4"
+                              placeholder="Type your answer..."
+                              required></textarea>
+
+                    <button type="button"
+                            class="btn btn-outline-primary btn-sm mt-2"
+                            onclick="startVoice('Answer3')">
+                        🎙 Speak Answer
+                    </button>
+
+                </div>
+
+
+                <!-- Question 4 -->
+                <div class="mb-4">
+
+                    <label class="fw-bold">
+                        4. Explain OOP concepts with an example.
+                    </label>
+
+                    <textarea name="Answer4"
+                              id="Answer4"
+                              class="form-control mt-2"
+                              rows="4"
+                              placeholder="Explain your answer..."
+                              required></textarea>
+
+                    <button type="button"
+                            class="btn btn-outline-primary btn-sm mt-2"
+                            onclick="startVoice('Answer4')">
+                        🎙 Speak Answer
+                    </button>
+
+                </div>
+
+
+                <!-- Question 5 -->
+                <div class="mb-4">
+
+                    <label class="fw-bold">
+                        5. What is the difference between MVC and Web API?
+                    </label>
+
+                    <textarea name="Answer5"
+                              id="Answer5"
+                              class="form-control mt-2"
+                              rows="4"
+                              placeholder="Explain the difference..."
+                              required></textarea>
+
+                    <button type="button"
+                            class="btn btn-outline-primary btn-sm mt-2"
+                            onclick="startVoice('Answer5')">
+                        🎙 Speak Answer
+                    </button>
+
+                </div>
+
+
+                <!-- Question 6 -->
+                <div class="mb-4">
+
+                    <label class="fw-bold">
+                        6. What is Entity Framework Core and why is it used?
+                    </label>
+
+                    <textarea name="Answer6"
+                              id="Answer6"
+                              class="form-control mt-2"
+                              rows="4"
+                              placeholder="Explain EF Core..."
+                              required></textarea>
+
+                    <button type="button"
+                            class="btn btn-outline-primary btn-sm mt-2"
+                            onclick="startVoice('Answer6')">
+                        🎙 Speak Answer
+                    </button>
+
+                </div>
+
+
+                <!-- Question 7 -->
+                <div class="mb-2">
+
+                    <label class="fw-bold">
+                        7. Explain SQL JOINs and their types.
+                    </label>
+
+                    <textarea name="Answer7"
+                              id="Answer7"
+                              class="form-control mt-2"
+                              rows="4"
+                              placeholder="Explain SQL JOINs..."
+                              required></textarea>
+
+                    <button type="button"
+                            class="btn btn-outline-primary btn-sm mt-2"
+                            onclick="startVoice('Answer7')">
+                        🎙 Speak Answer
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- Coding Section -->
+        <div class="card shadow-sm border-0 mb-4">
+
+            <div class="card-body">
+
+                <h3 class="fw-bold mb-2">
+                    💻 Coding Round
+                </h3>
+
+                <p class="text-muted">
+                    Write JavaScript code and run it against automatic test cases.
+                </p>
+
+
+                <!-- ================= CODING QUESTION 1 ================= -->
+
+                <div class="border rounded p-4 mb-4">
+
+                    <h5 class="fw-bold">
+                        Q8. Find the largest number in an array.
+                    </h5>
+
+                    <p class="text-muted">
+                        Example: [5, 2, 9, 1] → 9
+                    </p>
+
+                    <textarea name="Code1"
+                              id="Code1"
+                              class="form-control font-monospace"
+                              rows="10"
+                              placeholder="// Write JavaScript code here
+
+                    function solve(arr) {
+                    // your code
+                    }
+
+                    // Example:
+                    // console.log(solve([5, 2, 9, 1]));"></textarea>
+
+                    <input type="hidden"
+                           name="Code1Passed"
+                           id="Code1Passed"
+                           value="0" />
+
+                    <button type="button"
+                            class="btn btn-success mt-3"
+                            onclick="runCode(1)">
+                        ▶ Run Code
+                    </button>
+
+                    <div id="result1"
+                         class="mt-3">
+                    </div>
+
+                </div>
+
+
+                <!-- ================= CODING QUESTION 2 ================= -->
+
+                <div class="border rounded p-4 mb-4">
+
+                    <h5 class="fw-bold">
+                        Q9. Check whether a string is a palindrome.
+                    </h5>
+
+                    <p class="text-muted">
+                        Example: "madam" → true
+                    </p>
+
+                    <textarea name="Code2"
+                              id="Code2"
+                              class="form-control font-monospace"
+                              rows="10"
+                              placeholder="// Write JavaScript code here
+
+                    function solve(str) {
+                    // your code
+                    }
+
+                    // Example:
+                    // console.log(solve('madam'));"></textarea>
+
+                    <input type="hidden"
+                           name="Code2Passed"
+                           id="Code2Passed"
+                           value="0" />
+
+                    <button type="button"
+                            class="btn btn-success mt-3"
+                            onclick="runCode(2)">
+                        ▶ Run Code
+                    </button>
+
+                    <div id="result2"
+                         class="mt-3">
+                    </div>
+
+                </div>
+
+
+                <!-- ================= CODING QUESTION 3 ================= -->
+
+                <div class="border rounded p-4">
+
+                    <h5 class="fw-bold">
+                        Q10. Find character frequency in a string.
+                    </h5>
+
+                    <p class="text-muted">
+                        Example: "hello" → h:1, e:1, l:2, o:1
+                    </p>
+
+                    <textarea name="Code3"
+                              id="Code3"
+                              class="form-control font-monospace"
+                              rows="10"
+                              placeholder="// Write JavaScript code here
+
+                    function solve(str) {
+                    // your code
+                    }
+
+                    // Example:
+                    // console.log(solve('hello'));"></textarea>
+
+                    <input type="hidden"
+                           name="Code3Passed"
+                           id="Code3Passed"
+                           value="0" />
+
+                    <button type="button"
+                            class="btn btn-success mt-3"
+                            onclick="runCode(3)">
+                        ▶ Run Code
+                    </button>
+
+                    <div id="result3"
+                         class="mt-3">
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- Submit -->
+        <div class="text-center mb-5">
+
+            <button type="submit"
+                    id="submitBtn"
+                    class="btn btn-primary btn-lg px-5">
+
+                Submit Mock Interview
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+@section Scripts {
+
+    <script>
+
+        // =========================================================
+        // CAMERA + MICROPHONE
+        // =========================================================
+
+        let mediaStream = null;
+
+        async function requestCameraAndMic() {
+
+            try {
+
+                mediaStream =
+                    await navigator.mediaDevices.getUserMedia({
+                        video: true,
+                        audio: true
+                    });
+
+                document.getElementById("cameraStatus").innerHTML =
+                    "✅ Camera and microphone permission granted.";
+
+            }
+            catch (error) {
+
+                document.getElementById("cameraStatus").innerHTML =
+                    "⚠ Camera/microphone permission was not granted. You can still continue.";
+
+            }
+        }
+
+        requestCameraAndMic();
+
+
+        // =========================================================
+        // TIMER
+        // =========================================================
+
+        let timeLeft = 600;
+
+        const timerElement =
+            document.getElementById("timer");
+
+        const timerInterval = setInterval(function() {
+
+            let minutes =
+                Math.floor(timeLeft / 60);
+
+            let seconds =
+                timeLeft % 60;
+
+            seconds =
+                seconds.toString().padStart(2, "0");
+
+            timerElement.innerText =
+                minutes + ":" + seconds;
+
+            timeLeft--;
+
+            if (timeLeft < 0) {
+
+                clearInterval(timerInterval);
+
+                alert("⏰ Time is over. Your interview will be submitted.");
+
+                document.getElementById("mockInterviewForm").submit();
+
+            }
+
+        }, 1000);
+
+
+        // =========================================================
+        // VOICE TO TEXT
+        // =========================================================
+
+        let recognition = null;
+
+        function startVoice(textareaId) {
+
+            const SpeechRecognition =
+                window.SpeechRecognition ||
+                window.webkitSpeechRecognition;
+
+            if (!SpeechRecognition) {
+
+                alert(
+                    "Speech recognition is not supported in this browser."
+                );
+
+                return;
+            }
+
+            recognition =
+                new SpeechRecognition();
+
+            recognition.lang = "en-US";
+
+            recognition.continuous = false;
+
+            recognition.interimResults = false;
+
+            recognition.onresult = function(event) {
+
+                const text =
+                    event.results[0][0].transcript;
+
+                const textarea =
+                    document.getElementById(textareaId);
+
+                textarea.value +=
+                    (textarea.value ? " " : "") + text;
+
+            };
+
+            recognition.onerror = function() {
+
+                alert("Voice recognition could not start.");
+
+            };
+
+            recognition.start();
+
+        }
+
+
+        // =========================================================
+        // CODING TEST CASES
+        // =========================================================
+
+        const testCases = {
+
+            1: [
+
+                {
+                    input: [5, 2, 9, 1],
+                    expected: 9
+                },
+
+                {
+                    input: [-5, -2, -9],
+                    expected: -2
+                },
+
+                {
+                    input: [10],
+                    expected: 10
+                }
+
+            ],
+
+            2: [
+
+                {
+                    input: "madam",
+                    expected: true
+                },
+
+                {
+                    input: "hello",
+                    expected: false
+                },
+
+                {
+                    input: "level",
+                    expected: true
+                }
+
+            ],
+
+            3: [
+
+                {
+                    input: "hello",
+                    expected: {
+                        h: 1,
+                        e: 1,
+                        l: 2,
+                        o: 1
+                    }
+                },
+
+                {
+                    input: "aabbc",
+                    expected: {
+                        a: 2,
+                        b: 2,
+                        c: 1
+                    }
+                },
+
+                {
+                    input: "abc",
+                    expected: {
+                        a: 1,
+                        b: 1,
+                        c: 1
+                    }
+                }
+
+            ]
+
+        };
+
+
+        // =========================================================
+        // NORMALIZE OUTPUT
+        // =========================================================
+
+        function normalize(value) {
+
+            if (value === undefined) {
+
+                return undefined;
+
+            }
+
+            if (value === null) {
+
+                return null;
+
+            }
+
+            if (typeof value === "object") {
+
+                if (Array.isArray(value)) {
+
+                    return value.map(normalize);
+
+                }
+
+                const sortedObject = {};
+
+                Object.keys(value)
+                    .sort()
+                    .forEach(function(key) {
+
+                        sortedObject[key] =
+                            normalize(value[key]);
+
+                    });
+
+                return sortedObject;
+
+            }
+
+            return value;
+
+        }
+
+
+        function compareValues(actual, expected) {
+
+            return JSON.stringify(
+                normalize(actual)
+            ) === JSON.stringify(
+                normalize(expected)
+            );
+
+        }
+
+
+        // =========================================================
+        // RUN CODE
+        // =========================================================
+
+        function runCode(questionNumber) {
+
+            const code =
+                document.getElementById(
+                    "Code" + questionNumber
+                ).value.trim();
+
+            const resultDiv =
+                document.getElementById(
+                    "result" + questionNumber
+                );
+
+            const passedInput =
+                document.getElementById(
+                    "Code" + questionNumber + "Passed"
+                );
+
+
+            // Reset
+            passedInput.value = "0";
+
+
+            if (!code) {
+
+                resultDiv.innerHTML =
+                    `<div class="alert alert-warning">
+                            Please write some code first.
+                        </div>`;
+
+                return;
+            }
+
+
+            resultDiv.innerHTML =
+                `<div class="alert alert-info">
+                        ⏳ Running test cases...
+                    </div>`;
+
+
+            const cases =
+                testCases[questionNumber];
+
+
+            let completed = 0;
+
+            let allPassed = true;
+
+            let html = "";
+
+
+            cases.forEach(function(testCase, index) {
+
+                runSingleTest(
+                    code,
+                    testCase.input,
+                    function(success, actual, error) {
+
+                        completed++;
+
+
+                        if (success &&
+                            compareValues(actual, testCase.expected)) {
+
+                            html += `
+                                    <div class="alert alert-success mb-2">
+                                        <strong>Test Case ${index + 1}</strong>
+                                        <br>
+                                        Input:
+                                        <code>${escapeHtml(
+                                JSON.stringify(testCase.input)
+                            )}</code>
+                                        <br>
+                                        Expected:
+                                        <code>${escapeHtml(
+                                JSON.stringify(testCase.expected)
+                            )}</code>
+                                        <br>
+                                        Output:
+                                        <code>${escapeHtml(
+                                JSON.stringify(actual)
+                            )}</code>
+                                        <br>
+                                        ✅ Passed
+                                    </div>
+                                `;
+
+                        }
+                        else {
+
+                            allPassed = false;
+
+                            html += `
+                                    <div class="alert alert-danger mb-2">
+                                        <strong>Test Case ${index + 1}</strong>
+                                        <br>
+                                        Input:
+                                        <code>${escapeHtml(
+                                JSON.stringify(testCase.input)
+                            )}</code>
+                                        <br>
+                                        Expected:
+                                        <code>${escapeHtml(
+                                JSON.stringify(testCase.expected)
+                            )}</code>
+                                        <br>
+                                        Output:
+                                        <code>${escapeHtml(
+                                error || JSON.stringify(actual)
+                            )}</code>
+                                        <br>
+                                        ❌ Failed
+                                    </div>
+                                `;
+
+                        }
+
+
+                        if (completed === cases.length) {
+
+                            if (allPassed) {
+
+                                passedInput.value = "1";
+
+                                html += `
+                                        <div class="alert alert-success fw-bold">
+                                            🎉 All test cases passed!
+                                            <br>
+                                            Coding Score: 10/10
+                                        </div>
+                                    `;
+
+                            }
+                            else {
+
+                                passedInput.value = "0";
+
+                                html += `
+                                        <div class="alert alert-warning fw-bold">
+                                            Some test cases failed.
+                                            <br>
+                                            Coding Score: 0/10
+                                        </div>
+                                    `;
+
+                            }
+
+                            resultDiv.innerHTML = html;
+
+                        }
+
+                    }
+                );
+
+            });
+
+        }
+
+
+        // =========================================================
+        // SINGLE TEST EXECUTION
+        // =========================================================
+
+        function runSingleTest(
+            userCode,
+            input,
+            callback
+        ) {
+
+            const workerCode = `
+
+                    self.onmessage = function(event) {
+
+                        const userCode =
+                            event.data.code;
+
+                        const input =
+                            event.data.input;
+
+                        try {
+
+                            let logs = [];
+
+                            const originalConsoleLog =
+                                console.log;
+
+                            console.log = function() {
+
+                                logs.push(
+                                    Array.from(arguments)
+                                );
+
+                            };
+
+
+                            const userFunction =
+                                new Function(
+                                    userCode +
+                                    "\\nreturn typeof solve === 'function' ? solve : null;"
+                                )();
+
+
+                            if (!userFunction) {
+
+                                throw new Error(
+                                    "Please define a solve() function."
+                                );
+
+                            }
+
+
+                            const output =
+                                userFunction(input);
+
+
+                            console.log =
+                                originalConsoleLog;
+
+
+                            self.postMessage({
+
+                                success: true,
+
+                                output: output,
+
+                                logs: logs
+
+                            });
+
+                        }
+                        catch(error) {
+
+                            self.postMessage({
+
+                                success: false,
+
+                                error: error.message
+
+                            });
+
+                        }
+
+                    };
+
+                `;
+
+
+            const blob =
+                new Blob(
+                    [workerCode],
+                    { type: "application/javascript" }
+                );
+
+
+            const worker =
+                new Worker(
+                    URL.createObjectURL(blob)
+                );
+
+
+            let finished = false;
+
+
+            const timeout =
+                setTimeout(function() {
+
+                    if (!finished) {
+
+                        finished = true;
+
+                        worker.terminate();
+
+                        callback(
+                            false,
+                            null,
+                            "Execution timed out."
+                        );
+
+                    }
+
+                }, 3000);
+
+
+            worker.onmessage =
+                function(event) {
+
+                    if (finished) return;
+
+                    finished = true;
+
+                    clearTimeout(timeout);
+
+                    worker.terminate();
+
+                    if (event.data.success) {
+
+                        callback(
+                            true,
+                            event.data.output,
+                            null
+                        );
+
+                    }
+                    else {
+
+                        callback(
+                            false,
+                            null,
+                            event.data.error
+                        );
+
+                    }
+
+                };
+
+
+            worker.onerror =
+                function(error) {
+
+                    if (finished) return;
+
+                    finished = true;
+
+                    clearTimeout(timeout);
+
+                    worker.terminate();
+
+                    callback(
+                        false,
+                        null,
+                        "Code execution error."
+                    );
+
+                };
+
+
+            worker.postMessage({
+
+                code: userCode,
+
+                input: input
+
+            });
+
+        }
+
+
+        // =========================================================
+        // ESCAPE HTML
+        // =========================================================
+
+        function escapeHtml(value) {
+
+            return String(value)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+
+        }
+
+
+        // =========================================================
+        // TAB SWITCH DETECTION
+        // =========================================================
+
+        let interviewStopped = false;
+
+        document.addEventListener(
+            "visibilitychange",
+            function() {
+
+                if (
+                    document.hidden &&
+                    !interviewStopped
+                ) {
+
+                    interviewStopped = true;
+
+                    alert(
+                        "⚠ Interview stopped because you switched tabs or minimized the browser."
+                    );
+
+                    stopMedia();
+
+                    window.location.href =
+                        "/Dashboard";
+
+                }
+
+            }
+        );
+
+
+        // =========================================================
+        // BLOCK COPY / PASTE / CUT
+        // =========================================================
+
+        document.addEventListener(
+            "copy",
+            function(event) {
+
+                event.preventDefault();
+
+            }
+        );
+
+
+        document.addEventListener(
+            "paste",
+            function(event) {
+
+                event.preventDefault();
+
+            }
+        );
+
+
+        document.addEventListener(
+            "cut",
+            function(event) {
+
+                event.preventDefault();
+
+            }
+        );
+
+
+        document.addEventListener(
+            "contextmenu",
+            function(event) {
+
+                event.preventDefault();
+
+            }
+        );
+
+
+        document.addEventListener(
+            "keydown",
+            function(event) {
+
+                if (
+                    event.ctrlKey &&
+                    (
+                        event.key === "c" ||
+                        event.key === "v" ||
+                        event.key === "x" ||
+                        event.key === "a"
+                    )
+                ) {
+
+                    event.preventDefault();
+
+                }
+
+            }
+        );
+
+
+        // =========================================================
+        // STOP CAMERA / MICROPHONE
+        // =========================================================
+
+        function stopMedia() {
+
+            if (mediaStream) {
+
+                mediaStream
+                    .getTracks()
+                    .forEach(function(track) {
+
+                        track.stop();
+
+                    });
+
+            }
+
+            if (recognition) {
+
+                try {
+
+                    recognition.stop();
+
+                }
+                catch (error) {
+
+                }
+
+            }
+
+        }
+
+
+        // =========================================================
+        // FORM SUBMIT
+        // =========================================================
+
+        document
+            .getElementById("mockInterviewForm")
+            .addEventListener(
+                "submit",
+                function(event) {
+
+                    const role =
+                        document.getElementById(
+                            "jobRole"
+                        ).value;
+
+
+                    if (!role) {
+
+                        event.preventDefault();
+
+                        alert(
+                            "Please select a job role."
+                        );
+
+                        return;
+
+                    }
+
+
+                    const answers = [
+
+                        "Answer1",
+                        "Answer2",
+                        "Answer3",
+                        "Answer4",
+                        "Answer5",
+                        "Answer6",
+                        "Answer7"
+
+                    ];
+
+
+                    for (
+                        let i = 0;
+                        i < answers.length;
+                        i++
+                    ) {
+
+                        const answer =
+                            document.getElementById(
+                                answers[i]
+                            ).value.trim();
+
+
+                        if (!answer) {
+
+                            event.preventDefault();
+
+                            alert(
+                                "Please answer all interview questions."
+                            );
+
+                            document.getElementById(
+                                answers[i]
+                            ).focus();
+
+                            return;
+
+                        }
+
+                    }
+
+
+                    stopMedia();
+
+                }
+            );
+
+    </script>
+
+}
